@@ -178,44 +178,58 @@ textarea.field{height:auto;padding:7px;resize:vertical}
 .done{font-size:13px;word-break:break-word;text-align:center}
 .hint.warn{color:#a4281c;font-weight:600}
 @media(max-width:700px){.exgrid{grid-template-columns:1fr}}
-.gallery{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:var(--chrome2);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gallery{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:var(--work);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .gallery[hidden]{display:none}
 .ghead{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:10px 16px;background:var(--chrome);border-bottom:2px solid var(--line)}
 .ghead .gl,.ghead .gr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ghead .gr{margin-left:auto;justify-content:flex-end}
 .ghead h1{font-size:22px;line-height:1;margin:0 8px 0 4px;font-weight:600;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
 .ghead h1 small{font-size:13px;color:var(--muted);font-weight:400}
+.gcrumb{border:0;background:none;padding:0;font:inherit;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:4px;touch-action:manipulation}
+.gsep{color:var(--muted);margin:0 6px}
 .ghead .field{height:36px}
 .gsearch{width:min(200px,40vw)}
-.gal.small .gd{display:none}
-.gbody{flex:1;overflow:auto;padding:18px 18px 28px;display:flex;flex-direction:column;gap:16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.gal.small{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.gcard{position:relative;display:flex;flex-direction:column;border:2px solid var(--line);background:var(--win);border-radius:3px;box-shadow:3px 3px 0 rgba(0,0,0,.25);min-width:0;overflow:hidden}
-.gcard.on{box-shadow:0 0 0 3px var(--accent),3px 3px 0 3px rgba(0,0,0,.25)}
-.gopen{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;display:block;width:100%;touch-action:manipulation;-webkit-touch-callout:none}
-.gopen:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
-.gth{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--win2);border-bottom:2px solid var(--line);padding:12px;overflow:hidden}
-.gal.small .gth{padding:8px}
-.gth img{max-width:100%;max-height:100%;display:block;background:var(--checker);box-shadow:0 0 0 1px rgba(43,46,59,.4)}
+.gbody{flex:1;overflow:auto;padding:22px 18px 30px;display:flex;flex-direction:column;gap:18px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.gallery .daily{border:0;background:rgba(252,227,184,.95)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:26px 10px;align-items:start}
+.gal.small{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:18px 6px}
+.gcard{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
+.gopen{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;display:block;width:100%;touch-action:manipulation;-webkit-touch-callout:none;border-radius:3px}
+.gopen:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gth{height:150px;display:flex;align-items:center;justify-content:center;overflow:visible}
+.gal.small .gth{height:96px}
+.gth img{display:block;max-width:100%;max-height:100%}
 .gth img.px{image-rendering:pixelated}
-.gth i{font-style:normal;color:var(--muted);font-size:12px}
-.ginfo{display:flex;flex-direction:column;gap:3px;padding:8px 46px 10px 10px;min-width:0}
-.gcard b{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gth i{font-style:normal;color:#2b2e3b;opacity:.7;font-size:12px}
+.ginfo{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 2px 0;min-width:0;max-width:100%;text-align:center}
+.gcard b{font-weight:600;font-size:15px;color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 6px;border-radius:2px}
 .gal.small .gcard b{font-size:13px}
-.gcard small{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gmore{position:absolute;right:8px;bottom:10px;background:var(--win)}
-.gbadge{position:absolute;left:8px;top:8px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--line);font-size:12px;padding:2px 7px;border-radius:2px;pointer-events:none}
-.gcheck{display:none;position:absolute;right:9px;top:9px;width:28px;height:28px;border:2px solid var(--line);border-radius:50%;background:var(--win);pointer-events:none;align-items:center;justify-content:center;font-size:16px;line-height:1}
-.gal.picking .gcheck{display:flex}
-.gal.picking .gmore{display:none}
-.gcard.picked{box-shadow:0 0 0 3px var(--accent),3px 3px 0 3px rgba(0,0,0,.25)}
+.gcard.on b{background:var(--accent);color:var(--accent-ink)}
+.gcard small{color:#24262f;font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gcard small.gbadge{color:#3a2504;font-weight:600}
+.gcard small.gin{opacity:.8}
+.gal.small .gd,.gal.small .gin{display:none}
+.gallery [hidden]{display:none!important}
+.gname{display:flex;align-items:center;justify-content:center;gap:0;max-width:100%;min-width:0}
+.gmore{flex:none;width:26px;height:24px;padding:0 0 3px;border:0;background:none;color:var(--ink);opacity:.55;font:600 17px/1 var(--font);cursor:pointer;border-radius:3px;touch-action:manipulation}
+.gmore:active{opacity:1;background:rgba(0,0,0,.12)}
+.gcheck{display:none;position:absolute;right:6px;top:2px;width:28px;height:28px;border:2px solid var(--line);border-radius:50%;background:var(--win);pointer-events:none;align-items:center;justify-content:center;font-size:16px;line-height:1}
+.gal.picking .gcard[data-id] .gcheck{display:flex}
+.gal.picking .gmore{visibility:hidden}
+.gal.picking .gfolder,.gal.picking .gup{opacity:.35;pointer-events:none}
 .gcard.picked .gcheck{background:var(--accent)}
 .gcard.picked .gcheck::after{content:'✓'}
-.gnew{align-items:center;justify-content:center;gap:6px;min-height:200px;cursor:pointer;border-style:dashed;background:rgba(237,237,242,.55);box-shadow:none;font:inherit;color:inherit;touch-action:manipulation}
-.gal.small .gnew{min-height:150px}
-.gnew span{font-size:46px;line-height:1}
-.gempty{text-align:center;color:var(--muted);padding:30px 10px;margin:0}
+.gcard.picked .gth img{filter:drop-shadow(3px 0 0 var(--accent)) drop-shadow(-3px 0 0 var(--accent)) drop-shadow(0 3px 0 var(--accent)) drop-shadow(0 -3px 0 var(--accent))}
+.gfold{position:relative;display:block;width:136px;height:112px}
+.gal.small .gfold{width:102px;height:84px}
+.gfold svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gfold .gff{opacity:.82}
+.gfold .gfin{position:absolute;left:8.8%;top:7%;width:82.4%;height:66%;object-fit:contain;max-width:none;max-height:none}
+.gfold .gfin.px{image-rendering:pixelated}
+.gfmini{position:relative;display:inline-block;width:26px;height:21px;vertical-align:middle;flex:none}
+.gfmini svg{position:absolute;inset:0;width:100%;height:100%}
+.menu .btn small{color:var(--muted);font-size:12px}
+.gempty{text-align:center;color:#1d1f2a;padding:30px 10px;margin:0 auto;max-width:520px;line-height:1.4}
 .gfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 16px;border-top:2px solid var(--line);background:var(--chrome)}
 .gfoot[hidden]{display:none}
 .gpick b{font-size:15px}
@@ -415,16 +429,17 @@ body.m-mini #winTools,body.m-mini #winPal{display:flex!important}
 <div class="gallery" id="gallery" hidden role="region" aria-label="Галерея">
   <div class="ghead">
     <div class="gl"><button class="btn" id="gBack">← К рисунку</button>
-    <h1>Галерея <small id="gCount"></small></h1></div>
+    <h1><span id="gTitle">Галерея</span> <small id="gCount"></small></h1></div>
     <div class="gr"><input class="field gsearch" id="gSearch" type="search" placeholder="Найти по названию" autocomplete="off" aria-label="Найти работу по названию">
     <select class="field" id="gSort" aria-label="Порядок работ"><option value="t">Свежие</option><option value="name">По названию</option><option value="size">Большие</option></select>
     <div class="seg" role="group" aria-label="Размер карточек"><button class="btn small" data-gsz="l">Крупно</button><button class="btn small" data-gsz="s">Мелко</button></div>
+    <button class="btn" id="gNewFolder">Новая папка</button>
     <button class="btn" id="gSel">Выбрать</button>
-    <button class="btn primary" id="gNew">＋ Новая работа</button></div>
+    <button class="btn primary" id="gNew" data-gnew>＋ Новая работа</button></div>
   </div>
   <div class="gbody" id="gBody"><div id="gDaily"></div><div class="gal" id="gGrid"></div><p class="gempty" id="gEmpty" hidden></p></div>
   <div class="gfoot" id="gFoot"><span class="fine" id="gInfo"></span><span class="grow"></span><button class="btn" id="gBackup">Копия всех работ…</button><button class="btn" id="gFile">Открыть файл…</button></div>
-  <div class="gfoot gpick" id="gPick" hidden><b id="gPickN"></b><span class="grow"></span><button class="btn" id="gPickDup">Сделать копии</button><button class="btn" id="gPickDel">Удалить…</button><button class="btn primary" id="gPickDone">Готово</button></div>
+  <div class="gfoot gpick" id="gPick" hidden><b id="gPickN"></b><span class="grow"></span><button class="btn" id="gPickMove">В папку…</button><button class="btn" id="gPickDup">Сделать копии</button><button class="btn" id="gPickDel">Удалить…</button><button class="btn primary" id="gPickDone">Готово</button></div>
 </div>
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -1757,7 +1772,7 @@ stage.addEventListener('wheel',e=>{e.preventDefault();const p=local(e);
 document.addEventListener('gesturestart',e=>e.preventDefault());
 addEventListener('keydown',e=>{
   if(!$('#modal').hidden){if(e.key==='Escape')closeModal();return}
-  if(GAL.open){const inp=e.target.matches('input,textarea,select');if(e.key==='Escape'&&cur&&!inp)closeGallery();else if((e.metaKey||e.ctrlKey)&&!inp)e.preventDefault();return}
+  if(GAL.open){const inp=e.target.matches('input,textarea,select');if(e.key==='Escape'&&!inp){if(GAL.folder)galGo(null);else if(cur)closeGallery()}else if((e.metaKey||e.ctrlKey)&&!inp)e.preventDefault();return}
   if(e.target.matches('input,textarea,select'))return;
   const mod=e.metaKey||e.ctrlKey;
   if(e.code==='Tab'&&!mod&&!e.altKey){e.preventDefault();if(st.mode!=='normal')setMode('normal');else setFocus(!st.focus);return}
@@ -2770,7 +2785,7 @@ function showHelp(){showModal(`<h2>Жесты и клавиши</h2><dl class="k
   <dt>Лассо</dt><dd>Обведи объект с запасом: с включённым «Точно по объекту» выделится только он, без фона вокруг. Граница ищется там, где цвет объекта сменяется цветом фона, даже если фон пёстрый</dd>
   <dt>Убрать фон</dt><dd>Кнопка «Убрать фон» над холстом (когда что-то выделено или «в руке») или Правка → «Убрать фон». Работает с тем, что в руке, с выделенным местом или со всем слоем. В окне видно розовым, что уберётся; тап по картинке поправляет: по фону — убрать, по нужному — оставить. Ползунок решает, убирать смелее или осторожнее</dd>
   <dt>Край холста</dt><dd>Слой можно двигать за край холста. Что вышло за край, не пропадает: видно бледным силуэтом, и оно вернётся, если сдвинуть слой назад. Спрятать силуэт: кнопка с рамкой внизу справа или меню «Вид»</dd>
-  <dt>Галерея</dt><dd>Кнопка «Галерея» вверху открывает все работы на весь экран. Тап по карточке открывает работу, «⋯» или долгое нажатие — переименовать, копия, таймлапс, удалить. «Выбрать» — отметить несколько и удалить или скопировать разом. Поиск по названию и порядок — вверху. Вернуться к рисунку: «← К рисунку» или Esc</dd>
+  <dt>Галерея</dt><dd>Кнопка «Галерея» вверху открывает все работы на весь экран. Тап по карточке открывает работу, «⋯» или долгое нажатие — переименовать, копия, таймлапс, удалить. «Выбрать» — отметить несколько и переложить в папку, удалить или скопировать разом. Папки: «Новая папка» вверху, внутрь — тапом, назад — «Назад» или Esc. Новая работа, созданная внутри папки, сразу в ней. Поиск по названию и порядок — вверху. Вернуться к рисунку: «← К рисунку» или Esc</dd>
   <dt>Большой холст</dt><dd>Холст может быть до 4096 по стороне и до 2048×2048 по площади: 1920×1080, 2560×1440 и т.п. Такой холст можно отдалить сильнее 25%, при отдалении он показывается сглаженно. Каждый слой и кадр большого холста занимает много памяти iPad, поэтому лучше обходиться десятком слоёв и несколькими кадрами</dd>
   <dt>Угол холста</dt><dd>Две кнопки слева внизу: «Только рисунок» прячет всё, «Только главное» оставляет инструменты и палитру. Нажми ещё раз — вернётся всё</dd>
   <dt>Отразить вид</dt><dd>Клавиша F или кнопка внизу. Рисунок на экране зеркалится, чтобы взглянуть свежим глазом. Сам рисунок не меняется, рисовать можно как обычно</dd>
@@ -2972,7 +2987,7 @@ function exportDialog(preset){
 $('#exportBtn').onclick=()=>exportDialog();
 
 /* ---------- storage: IndexedDB, falls back to Claude storage ---------- */
-const VERSION='3.8';
+const VERSION='3.9';
 const IDB=(()=>{let p=null;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('pixelnya',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
   const run=async(mode,fn)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('kv',mode),q=fn(t.objectStore('kv'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})};
   return{get:k=>run('readonly',s=>s.get(k)),set:(k,v)=>run('readwrite',s=>s.put(v,k)),del:k=>run('readwrite',s=>s.delete(k))}})();
@@ -2982,16 +2997,16 @@ async function kvDel(k){try{await IDB.del(k)}catch{}if(window.storage){try{await
 
 /* ---------- gallery: every work is stored on its own ---------- */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-let lib={v:1,cur:null,items:[]},cur=null,dirty=false,saveTimer=null,booted=false,saveWarnT=0;
+let lib={v:1,cur:null,items:[],folders:[]},cur=null,dirty=false,saveTimer=null,booted=false,saveWarnT=0;
 const projKey=id=>'pixelnya:p:'+id,thumbKey=id=>'pixelnya:t:'+id;
 const saveLib=()=>kvSet('pixelnya:lib',JSON.stringify(lib));
 async function loadLib(){
   try{const L=JSON.parse(await kvGet('pixelnya:lib')||'null');
-    if(L&&Array.isArray(L.items)){lib={v:1,cur:L.cur||null,lastBackup:+L.lastBackup||0,snooze:+L.snooze||0,firstSeen:+L.firstSeen||0,items:L.items.filter(i=>i&&typeof i.id==='string').map(i=>({id:i.id,name:String(i.name||'Без названия'),w:i.w|0,h:i.h|0,fr:i.fr|0,ly:i.ly|0,t:+i.t||0,tv:i.tv|0}))};return}}catch{}
+    if(L&&Array.isArray(L.items)){lib={v:1,cur:L.cur||null,lastBackup:+L.lastBackup||0,snooze:+L.snooze||0,firstSeen:+L.firstSeen||0,folders:(Array.isArray(L.folders)?L.folders:[]).filter(f=>f&&typeof f.id==='string').map(f=>({id:f.id,name:String(f.name||'Папка'),t:+f.t||0})),items:L.items.filter(i=>i&&typeof i.id==='string').map(i=>({id:i.id,name:String(i.name||'Без названия'),w:i.w|0,h:i.h|0,fr:i.fr|0,ly:i.ly|0,t:+i.t||0,tv:i.tv|0,...(typeof i.f==='string'?{f:i.f}:{})}))};return}}catch{}
   /* первый запуск новой версии: переносим единственную работу из старого хранилища */
   try{const old=await kvGet('pixelnya:project');
     if(old){const o=JSON.parse(old),id=uid();
-      if(await kvSet(projKey(id),old)){lib={v:1,cur:id,items:[{id,name:'Моя работа',w:o.w|0,h:o.h|0,fr:(o.frames||[]).length,ly:(o.layers||[]).length,t:Date.now()}]};await saveLib()}}}catch{}
+      if(await kvSet(projKey(id),old)){lib={v:1,cur:id,folders:[],items:[{id,name:'Моя работа',w:o.w|0,h:o.h|0,fr:(o.frames||[]).length,ly:(o.layers||[]).length,t:Date.now()}]};await saveLib()}}}catch{}
 }
 function uniqueName(base){let n=base,k=2;const has=x=>lib.items.some(i=>i.name===x);while(has(n))n=`${base} ${k++}`;return n}
 /* превью для Галереи: маленькие рисунки увеличены целым числом раз (пиксели чёткие), большие уменьшены до 320 */
@@ -3029,6 +3044,7 @@ function enterWork(item,d,stay){
 async function createWork(name,d){
   commitFloat();await flushSave();if(st.playing)stopPlay();
   const item={id:uid(),name:uniqueName(name||'Без названия'),w:d.w,h:d.h,fr:d.frames.length,ly:d.layers.length,t:Date.now()};
+  if(GAL.open&&folderById(GAL.folder))item.f=GAL.folder;
   enterWork(item,d);lib.items.unshift(item);await saveNow(true);
 }
 const blankData=(w,h)=>({w,h,layers:[newLayer('Слой 1')],frames:[{dur:100}],tags:[],cels:[[new Uint8ClampedArray(w*h*4)]],palette:null});
@@ -3083,7 +3099,7 @@ async function backupDialog(){
     try{
       const works=[];
       for(const it of [...lib.items].sort((a,b)=>a.t-b.t)){const raw=await kvGet(projKey(it.id));if(!raw)continue;
-        try{const o=jsonForm(raw);o.name=it.name;o.t=it.t;if(withTl){const tl=await tlExport(it.id);if(tl)o.tl=tl}works.push(o)}catch{}}
+        try{const o=jsonForm(raw);o.name=it.name;o.t=it.t;{const fo=folderById(it.f);if(fo)o.folder=fo.name}if(withTl){const tl=await tlExport(it.id);if(tl)o.tl=tl}works.push(o)}catch{}}
       if(!works.length){toast('Пока нечего сохранять');btn.disabled=false;btn.textContent='Сделать копию';return}
       const b={app:'pixelnya-backup',v:2,saved:Date.now(),works};
       if(withSet){try{const u=await kvGet('pixelnya:ui');if(u)b.ui=JSON.parse(u)}catch{}try{const r=await kvGet('pixelnya:refs');if(r)b.refs=JSON.parse(r)}catch{}}
@@ -3103,7 +3119,8 @@ async function restoreBackup(o){
   for(const w of o.works){try{
     if(sigs.has(projSig(w))){same++;continue}
     const d=decodeProject(w);await createWork(String(w.name||'Без названия'),d);const item=cur;added++;sigs.set(projSig(w),true);
-    if(+w.t>0){item.t=+w.t;await saveLib()}
+    if(typeof w.folder==='string'&&w.folder.trim())item.f=ensureFolder(w.folder).id;else delete item.f;
+    if(+w.t>0)item.t=+w.t;await saveLib();
     if(w.tl)await tlImport(item.id,w.tl);
   }catch{bad++}}
   if(o.refs&&Array.isArray(o.refs)&&!refs.length){try{o.refs.forEach(r=>addRef(r,true));saveRefsNow()}catch{}}
@@ -3226,49 +3243,118 @@ function wireDaily(){const go=$('#dyGo');if(!go)return;
   $('#dyHide').onclick=()=>{st.daily.on=false;saveUI();const e=document.querySelector('#gallery .daily,#sheet .daily');if(e)e.remove();toast('Тема дня спрятана. Вернуть: меню «Вид»')}}
 function workMenu(id){
   const item=lib.items.find(i=>i.id===id);if(!item)return;const on=cur&&cur.id===id;
-  showModal(`<h2>${esc(item.name)}</h2><p class="hint">${item.w}×${item.h} · ${plural(item.fr||1,['кадр','кадра','кадров'])} · ${plural(item.ly||1,['слой','слоя','слоёв'])}</p><div class="menu"><button class="btn" data-w="open">${on?'Вернуться к рисунку':'Открыть'}</button><button class="btn" data-w="ren">Переименовать…</button><button class="btn" data-w="dup">Сделать копию</button><button class="btn" data-w="tl">Таймлапс…</button><button class="btn" data-w="del">Удалить…</button></div><div class="actions"><button class="btn" data-w="back">Назад в Галерею</button></div>`);
+  showModal(`<h2>${esc(item.name)}</h2><p class="hint">${item.w}×${item.h} · ${plural(item.fr||1,['кадр','кадра','кадров'])} · ${plural(item.ly||1,['слой','слоя','слоёв'])}</p><div class="menu"><button class="btn" data-w="open">${on?'Вернуться к рисунку':'Открыть'}</button><button class="btn" data-w="ren">Переименовать…</button><button class="btn" data-w="dup">Сделать копию</button><button class="btn" data-w="mv">${folderById(item.f)?'Переложить в другую папку…':'Положить в папку…'}</button><button class="btn" data-w="tl">Таймлапс…</button><button class="btn" data-w="del">Удалить…</button></div><div class="actions"><button class="btn" data-w="back">Назад в Галерею</button></div>`);
   $('#sheet').querySelectorAll('[data-w]').forEach(b=>b.onclick=async()=>{const a=b.dataset.w;
-    if(a==='open'){closeModal();await openWork(id)}else if(a==='ren')renameWork(id,galleryDialog);else if(a==='dup'){await dupWork(id);galleryDialog()}else if(a==='tl')tlDialog(id);else if(a==='del')confirmDelete(id);else galleryDialog()});
+    if(a==='open'){closeModal();await openWork(id)}else if(a==='ren')renameWork(id,galleryDialog);else if(a==='dup'){await dupWork(id);galleryDialog()}else if(a==='mv')moveDialog([id]);else if(a==='tl')tlDialog(id);else if(a==='del')confirmDelete(id);else galleryDialog()});
 }
 /* ---------- Галерея: отдельный экран со всеми работами ----------
-   Крупные превью на шахматке, поиск, порядок, крупно/мелко, выбор нескольких. Тап — открыть, «⋯» или долгое нажатие — действия */
-const GAL={open:false,q:'',pick:null,th:new Map(),up:false},galEl=$('#gallery');
+   Как в Resprite: превью без рамок и фона прямо на сером, папки — жёлтые пиксельные, внутри видно последнюю работу.
+   Тап — открыть, «⋯» или долгое нажатие — действия. «Выбрать» — несколько работ сразу: в папку, копии, удалить */
+const GAL={open:false,q:'',pick:null,th:new Map(),up:false,folder:null},galEl=$('#gallery');
 if(!st.gal)st.gal={sort:'t',size:'l'};
-function galItems(){const q=GAL.q.trim().toLowerCase(),a=lib.items.filter(i=>!q||i.name.toLowerCase().includes(q)),s=st.gal.sort;
-  if(s==='name')a.sort((x,y)=>x.name.localeCompare(y.name,'ru',{numeric:true}));else if(s==='size')a.sort((x,y)=>y.w*y.h-x.w*x.h||y.t-x.t);else a.sort((x,y)=>y.t-x.t);return a}
+if(!Array.isArray(lib.folders))lib.folders=[];
+const folderById=id=>(id&&lib.folders.find(f=>f.id===id))||null;
+const inFolder=i=>folderById(i.f)?i.f:null;
+const folderWorks=fid=>lib.items.filter(i=>inFolder(i)===fid);
+const byName=(x,y)=>x.name.localeCompare(y.name,'ru',{numeric:true});
+function sortWorks(a){const s=st.gal.sort;if(s==='name')a.sort(byName);else if(s==='size')a.sort((x,y)=>y.w*y.h-x.w*x.h||y.t-x.t);else a.sort((x,y)=>y.t-x.t);return a}
+const folderT=f=>folderWorks(f.id).reduce((m,i)=>Math.max(m,i.t||0),f.t||0);
+function sortFolders(a){const s=st.gal.sort;if(s==='name')a.sort(byName);else if(s==='size')a.sort((x,y)=>folderWorks(y.id).length-folderWorks(x.id).length||byName(x,y));else a.sort((x,y)=>folderT(y)-folderT(x));return a}
+function galView(){const q=GAL.q.trim().toLowerCase();if(GAL.folder&&!folderById(GAL.folder))GAL.folder=null;
+  if(q)return{folders:sortFolders(lib.folders.filter(f=>f.name.toLowerCase().includes(q))),works:sortWorks(lib.items.filter(i=>i.name.toLowerCase().includes(q)))};
+  if(GAL.folder)return{folders:[],works:sortWorks(folderWorks(GAL.folder))};
+  return{folders:sortFolders([...lib.folders]),works:sortWorks(folderWorks(null))}}
+function uniqueFolderName(base,except){let n=base,k=2;const has=x=>lib.folders.some(f=>f.name===x&&f.id!==except);while(has(n))n=`${base} ${k++}`;return n}
+function newFolder(name){const f={id:uid(),name:uniqueFolderName(String(name||'').trim().slice(0,60)||'Новая папка'),t:Date.now()};lib.folders.push(f);saveLib();return f}
+function ensureFolder(name){name=String(name).trim().slice(0,60);return lib.folders.find(f=>f.name===name)||newFolder(name)}
 function galDate(t){if(!t)return'';const d=new Date(t),n=new Date(),y=new Date(n);y.setDate(n.getDate()-1);
-  if(d.toDateString()===n.toDateString())return'сегодня, '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-  if(d.toDateString()===y.toDateString())return'вчера';
+  const hm=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  if(d.toDateString()===n.toDateString())return'сегодня, '+hm;
+  if(d.toDateString()===y.toDateString())return'вчера, '+hm;
   return d.toLocaleDateString('ru-RU',d.getFullYear()===n.getFullYear()?{day:'numeric',month:'short'}:{day:'numeric',month:'short',year:'numeric'})}
 async function galleryDialog(){closeModal();if(st.playing)stopPlay();await flushSave();if(!GAL.open){GAL.open=true;GAL.pick=null;galEl.hidden=false;$('#gBody').scrollTop=0}await galRender();galUpgrade()}
 function closeGallery(){if(!GAL.open)return;GAL.open=false;GAL.pick=null;galEl.hidden=true;requestRender()}
-const galThumb=i=>{const th=GAL.th.get(i.id);return th?`<img alt="" class="${Math.max(i.w,i.h)<=THUMB?'px':''}" src="${th}">`:'<i>нет превью</i>'};
+function galGo(fid){GAL.folder=fid;GAL.pick=null;GAL.q='';$('#gBody').scrollTop=0;galRender()}
+/* превью без рамки: маленькие рисунки увеличены целым числом раз, чтобы все пиксели были одного размера */
+function galThumb(i){const th=GAL.th.get(i.id);if(!th)return'<i>нет превью</i>';const s=st.gal.size==='s',BW=s?110:170,BH=s?96:150;let w,h,px=false;
+  if(i.w<=BW&&i.h<=BH){const k=Math.max(1,Math.floor(Math.min(BW/i.w,BH/i.h)));w=i.w*k;h=i.h*k;px=true}
+  else{const k=Math.min(BW/i.w,BH/i.h);w=Math.max(1,Math.round(i.w*k));h=Math.max(1,Math.round(i.h*k))}
+  return`<img alt="" class="${px?'px':''}" src="${th}" style="width:${w}px;height:${h}px">`}
+const FC={o:'#2B2E3B',b:'#D9971C',f:'#F4C443',h:'#FFE38A',s:'#C7840E'};
+const FOLD_B=`<svg class="gfb" viewBox="0 0 34 28" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="12" height="5" fill="${FC.o}"/><rect x="1" y="4" width="32" height="23" fill="${FC.o}"/><rect x="2" y="2" width="10" height="4" fill="${FC.b}"/><rect x="2" y="5" width="30" height="21" fill="${FC.b}"/><rect x="2" y="2" width="10" height="1" fill="${FC.f}"/></svg>`;
+const FOLD_F=`<svg class="gff" viewBox="0 0 34 28" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="13" width="32" height="14" fill="${FC.o}"/><rect x="2" y="14" width="30" height="12" fill="${FC.f}"/><rect x="2" y="14" width="30" height="1" fill="${FC.h}"/><rect x="2" y="25" width="30" height="1" fill="${FC.s}"/><rect x="31" y="15" width="1" height="10" fill="${FC.s}"/></svg>`;
+const FOLD_UP=`<svg class="gfu" viewBox="0 0 34 28" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="15" width="12" height="12" fill="${FC.o}"/><rect x="2" y="16" width="10" height="10" fill="#fff"/><rect x="4" y="18" width="4" height="1" fill="${FC.o}"/><rect x="4" y="18" width="1" height="4" fill="${FC.o}"/><rect x="5" y="19" width="1" height="1" fill="${FC.o}"/><rect x="6" y="20" width="1" height="1" fill="${FC.o}"/><rect x="7" y="21" width="1" height="1" fill="${FC.o}"/><rect x="8" y="22" width="1" height="1" fill="${FC.o}"/><rect x="9" y="23" width="1" height="1" fill="${FC.o}"/></svg>`;
+function folderIcon(f,up){let inner='';
+  if(f){const i=folderWorks(f.id).sort((a,b)=>b.t-a.t)[0],th=i&&GAL.th.get(i.id);if(th)inner=`<img class="gfin${Math.max(i.w,i.h)<=THUMB?' px':''}" alt="" src="${th}">`}
+  return`<span class="gfold">${FOLD_B}${inner}${FOLD_F}${up?FOLD_UP:''}</span>`}
+const folderMini=()=>`<span class="gfmini">${FOLD_B}${FOLD_F}</span>`;
+/* тап — одно, долгое нажатие (или правая кнопка) — другое */
+function pressable(el,tap,hold){let lp=null,fired=false;
+  el.addEventListener('pointerdown',()=>{fired=false;clearTimeout(lp);lp=setTimeout(()=>{fired=true;hold()},560)});
+  for(const ev of['pointerup','pointercancel','pointerleave'])el.addEventListener(ev,()=>clearTimeout(lp));
+  el.addEventListener('contextmenu',e=>{e.preventDefault();clearTimeout(lp);hold()});
+  el.onclick=()=>{if(fired){fired=false;return}tap()}}
 async function galRender(){
   if(!GAL.open)return;
-  const all=lib.items,items=galItems(),pick=GAL.pick;
+  const all=lib.items,pick=GAL.pick;
   await Promise.all(all.filter(i=>!GAL.th.has(i.id)).map(async i=>{let t=null;try{t=await kvGet(thumbKey(i.id))}catch{}GAL.th.set(i.id,typeof t==='string'&&t.startsWith('data:image/')?t:'')}));
-  $('#gCount').textContent=all.length?plural(all.length,['работа','работы','работ']):'пока пусто';
+  const V=galView(),F=folderById(GAL.folder);
+  $('#gTitle').innerHTML=F?`<button class="gcrumb" id="gRoot">Галерея</button><span class="gsep">›</span>${esc(F.name)}`:'Галерея';
+  if(F)$('#gRoot').onclick=()=>galGo(null);
+  const nf=lib.folders.length;
+  $('#gCount').textContent=F?(folderWorks(F.id).length?plural(folderWorks(F.id).length,['работа','работы','работ']):'пустая папка'):all.length||nf?plural(all.length,['работа','работы','работ'])+(nf?' · '+plural(nf,['папка','папки','папок']):''):'пока пусто';
   $('#gBack').hidden=!cur;$('#gSort').value=st.gal.sort;if($('#gSearch').value!==GAL.q)$('#gSearch').value=GAL.q;
   galEl.querySelectorAll('[data-gsz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gsz===st.gal.size));
   $('#gSel').setAttribute('aria-pressed',!!pick);$('#gSel').textContent=pick?'Отменить выбор':'Выбрать';$('#gSel').disabled=!all.length;
-  $('#gDaily').innerHTML=pick?'':dailyHtml();wireDaily();
+  $('#gNewFolder').hidden=!!F;
+  $('#gDaily').innerHTML=pick||F?'':dailyHtml();wireDaily();
   const g=$('#gGrid');g.className='gal'+(st.gal.size==='s'?' small':'')+(pick?' picking':'');
-  g.innerHTML=(GAL.q||pick?'':`<button class="gcard gnew" data-gnew aria-label="Новая работа"><span>＋</span><b>Новая работа</b><small>выбрать размер холста</small></button>`)+items.map(i=>{const on=cur&&cur.id===i.id;
+  let html='';
+  if(F&&!GAL.q)html+=`<div class="gcard gup"><button class="gopen" id="gUp" aria-label="Назад в Галерею"><span class="gth">${folderIcon(null,true)}</span></button><div class="ginfo"><b>Назад</b></div></div>`;
+  html+=V.folders.map(f=>{const k=folderWorks(f.id).length;
+    return`<div class="gcard gfolder" data-folder="${esc(f.id)}"><button class="gopen" aria-label="Открыть папку «${esc(f.name)}»"><span class="gth">${folderIcon(f)}</span></button><div class="ginfo"><span class="gname"><b>${esc(f.name)}</b><button class="gmore" data-fmore="${esc(f.id)}" aria-label="Действия с папкой">⋯</button></span><small>${k?plural(k,['работа','работы','работ']):'пустая'}</small></div></div>`}).join('');
+  html+=V.works.map(i=>{const on=cur&&cur.id===i.id,fo=GAL.q&&folderById(i.f);
     return`<div class="gcard${on?' on':''}${pick&&pick.has(i.id)?' picked':''}" data-id="${esc(i.id)}"><button class="gopen" data-gopen="${esc(i.id)}" aria-label="Открыть «${esc(i.name)}»"><span class="gth">${galThumb(i)}</span></button>`+
-      `<div class="ginfo"><b>${esc(i.name)}</b><small>${i.w}×${i.h} · ${plural(i.fr||1,['кадр','кадра','кадров'])}<span class="gd"> · ${galDate(i.t)}</span></small></div>`+
-      `<button class="btn small icon gmore" data-gmore="${esc(i.id)}" aria-label="Действия с работой">⋯</button>${on?'<span class="gbadge">Открыта</span>':''}<span class="gcheck" aria-hidden="true"></span></div>`}).join('');
-  const em=$('#gEmpty');em.hidden=!(GAL.q&&!items.length);if(!em.hidden)em.textContent=`Ничего не нашлось по «${GAL.q}»`;
-  const nw=g.querySelector('[data-gnew]');if(nw)nw.onclick=()=>sizeDialog('new');
-  g.querySelectorAll('.gcard[data-id]').forEach(c=>{const id=c.dataset.id,op=c.querySelector('.gopen');let lp=null,fired=false;
-    op.addEventListener('pointerdown',()=>{fired=false;clearTimeout(lp);lp=setTimeout(()=>{fired=true;if(!GAL.pick)workMenu(id);else togglePick(id)},560)});
-    for(const ev of['pointerup','pointercancel','pointerleave'])op.addEventListener(ev,()=>clearTimeout(lp));
-    op.addEventListener('contextmenu',e=>{e.preventDefault();clearTimeout(lp);if(!GAL.pick)workMenu(id)});
-    op.onclick=async()=>{if(fired){fired=false;return}if(GAL.pick){togglePick(id);return}await openWork(id)};
+      `<div class="ginfo"><span class="gname"><b>${esc(i.name)}</b><button class="gmore" data-gmore="${esc(i.id)}" aria-label="Действия с работой">⋯</button></span><small>${i.w}×${i.h} · ${plural(i.fr||1,['кадр','кадра','кадров'])}</small>${on?'<small class="gbadge">открыта сейчас</small>':`<small class="gd">${galDate(i.t)}</small>`}${fo?`<small class="gin">в папке «${esc(fo.name)}»</small>`:''}</div>`+
+      `<span class="gcheck" aria-hidden="true"></span></div>`}).join('');
+  g.innerHTML=html;
+  let et='';
+  if(GAL.q&&!V.works.length&&!V.folders.length)et=`Ничего не нашлось по «${GAL.q}»`;
+  else if(F&&!V.works.length)et='В папке пока пусто. Новые работы, созданные здесь, сразу попадут сюда. Готовые можно положить так: в Галерее «Выбрать» → отметить → «В папку…»';
+  else if(!F&&!all.length&&!nf)et='Здесь пока пусто. Нажми «＋ Новая работа» вверху';
+  const em=$('#gEmpty');em.hidden=!et;em.textContent=et;
+  const up=$('#gUp');if(up)up.onclick=()=>galGo(null);
+  g.querySelectorAll('.gcard[data-folder]').forEach(c=>{const fid=c.dataset.folder;pressable(c.querySelector('.gopen'),()=>galGo(fid),()=>folderMenu(fid));c.querySelector('[data-fmore]').onclick=()=>folderMenu(fid)});
+  g.querySelectorAll('.gcard[data-id]').forEach(c=>{const id=c.dataset.id;
+    pressable(c.querySelector('.gopen'),async()=>{if(GAL.pick){togglePick(id);return}await openWork(id)},()=>{if(GAL.pick)togglePick(id);else workMenu(id)});
     c.querySelector('[data-gmore]').onclick=()=>workMenu(id)});
   $('#gInfo').textContent=(lib.lastBackup?'Копия всех работ: '+new Date(lib.lastBackup).toLocaleDateString('ru-RU',{day:'numeric',month:'long'}):'Копию всех работ ещё не делали. Лучше сделать: кнопка справа.')+' · Пиксельня '+VERSION;
   $('#gFoot').hidden=!!pick;$('#gPick').hidden=!pick;galPickUI()}
-function galPickUI(){const p=GAL.pick;if(!p)return;$('#gPickN').textContent=p.size?'Выбрано: '+plural(p.size,['работа','работы','работ']):'Отметь работы';$('#gPickDel').disabled=$('#gPickDup').disabled=!p.size}
+function galPickUI(){const p=GAL.pick;if(!p)return;$('#gPickN').textContent=p.size?'Выбрано: '+plural(p.size,['работа','работы','работ']):'Отметь работы';$('#gPickDel').disabled=$('#gPickDup').disabled=$('#gPickMove').disabled=!p.size}
 function togglePick(id){const p=GAL.pick;if(!p)return;if(p.has(id))p.delete(id);else p.add(id);const c=galEl.querySelector(`.gcard[data-id="${CSS.escape(id)}"]`);if(c)c.classList.toggle('picked',p.has(id));galPickUI()}
+/* куда переложить: в одну из папок, в новую или обратно в общую Галерею */
+function moveDialog(ids){
+  const items=ids.map(id=>lib.items.find(i=>i.id===id)).filter(Boolean);if(!items.length)return;
+  const fs=[...lib.folders].sort(byName),anyIn=items.some(i=>inFolder(i)),here=items.length===1?inFolder(items[0]):null;
+  showModal(`<h2>Куда положить ${items.length===1?`«${esc(items[0].name)}»`:plural(items.length,['работу','работы','работ'])}?</h2>
+  <div class="menu">${fs.map(f=>`<button class="btn" data-mv="${esc(f.id)}" ${f.id===here?'disabled':''}>${folderMini()} ${esc(f.name)} <small>${plural(folderWorks(f.id).length,['работа','работы','работ'])}</small></button>`).join('')}
+  <button class="btn" data-mv="+">${folderMini()} Новая папка…</button>${anyIn?'<button class="btn" data-mv="-">В общую Галерею, без папки</button>':''}</div>
+  <div class="actions"><button class="btn" data-close>Отмена</button></div>`);
+  const put=fid=>{for(const i of items){if(fid)i.f=fid;else delete i.f}saveLib();GAL.pick=null;const f=folderById(fid);
+    toast(f?`Положено в папку «${f.name}»`:'Снова в общей Галерее');galleryDialog()};
+  $('#sheet').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const v=b.dataset.mv;
+    if(v==='+')askText('Название папки','',name=>put(newFolder(name).id));else put(v==='-'?null:v)})}
+function folderMenu(fid){
+  const f=folderById(fid);if(!f)return;const ws=folderWorks(fid);
+  showModal(`<h2>Папка «${esc(f.name)}»</h2><p class="hint">${ws.length?plural(ws.length,['работа','работы','работ']):'Пустая папка'}</p><div class="menu"><button class="btn" data-fm="open">Открыть</button><button class="btn" data-fm="ren">Переименовать…</button><button class="btn" data-fm="out">${ws.length?'Убрать папку, работы оставить в Галерее':'Удалить пустую папку'}</button>${ws.length?'<button class="btn" data-fm="del">Удалить папку вместе с работами…</button>':''}</div><div class="actions"><button class="btn" data-fm="back">Назад в Галерею</button></div>`);
+  $('#sheet').querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>{const a=b.dataset.fm;
+    if(a==='open'){closeModal();galGo(fid)}
+    else if(a==='ren')askText('Название папки',f.name,v=>{f.name=uniqueFolderName((v.trim()||f.name).slice(0,60),f.id);saveLib();galleryDialog()});
+    else if(a==='out'){for(const i of ws)delete i.f;lib.folders=lib.folders.filter(x=>x!==f);if(GAL.folder===fid)GAL.folder=null;saveLib();toast(ws.length?'Папки больше нет, работы лежат в Галерее':'Папка удалена');galleryDialog()}
+    else if(a==='del'){showModal(`<h2>Удалить папку «${esc(f.name)}» и ${plural(ws.length,['работу','работы','работ'])} в ней?</h2><p>Работы исчезнут насовсем, вернуть не получится. Если они нужны, сначала сделай копию всех работ.</p><div class="actions"><button class="btn" id="dNo">Не удалять</button><button class="btn primary" id="dYes">Удалить</button></div>`);
+      $('#dNo').onclick=()=>folderMenu(fid);
+      $('#dYes').onclick=async()=>{closeModal();GAL.pick=null;await deleteWorks(ws.map(i=>i.id));lib.folders=lib.folders.filter(x=>x.id!==fid);if(GAL.folder===fid)GAL.folder=null;await saveLib();galRender();toast('Папка и работы в ней удалены')}}
+    else galleryDialog()})}
 /* старые превью были мелкими: тихо пересобираем их, пока Галерея открыта */
 async function galUpgrade(){if(GAL.up)return;GAL.up=true;let n=0;
   try{for(const it of[...lib.items]){if(!GAL.open)break;if(it.tv===2||!lib.items.includes(it))continue;let url=null;
@@ -3277,16 +3363,18 @@ async function galUpgrade(){if(GAL.up)return;GAL.up=true;let n=0;
       if(!url||!lib.items.includes(it))continue;await kvSet(thumbKey(it.id),url);it.tv=2;n++;GAL.th.set(it.id,url);
       const e=galEl.querySelector(`.gcard[data-id="${CSS.escape(it.id)}"] .gth`);if(e)e.innerHTML=galThumb(it);
       await new Promise(r=>setTimeout(r,40))}
-    if(n)saveLib()}finally{GAL.up=false}}
+    if(n){saveLib();if(GAL.open&&!GAL.pick)galRender()}}finally{GAL.up=false}}
 $('#gBack').onclick=()=>{if(cur)closeGallery()};
 $('#gSearch').oninput=e=>{GAL.q=e.target.value;galRender()};
 $('#gSort').onchange=e=>{st.gal.sort=e.target.value;saveUI();galRender()};
 galEl.querySelectorAll('[data-gsz]').forEach(b=>b.onclick=()=>{st.gal.size=b.dataset.gsz;saveUI();galRender()});
 $('#gSel').onclick=()=>{GAL.pick=GAL.pick?null:new Set();galRender()};
 $('#gNew').onclick=()=>sizeDialog('new');
+$('#gNewFolder').onclick=()=>askText('Название папки','',v=>{const f=newFolder(v);toast(`Папка «${f.name}» готова. Положить в неё работы: «Выбрать» → «В папку…»`);galleryDialog()});
 $('#gBackup').onclick=backupDialog;
 $('#gFile').onclick=()=>openFile();
 $('#gPickDone').onclick=()=>{GAL.pick=null;galRender()};
+$('#gPickMove').onclick=()=>moveDialog([...GAL.pick]);
 $('#gPickDup').onclick=async()=>{const ids=[...GAL.pick];for(const id of ids)await dupWork(id,true);GAL.pick=null;toast(`Готово: ${plural(ids.length,['копия','копии','копий'])}`);galRender()};
 $('#gPickDel').onclick=()=>confirmDeleteMany([...GAL.pick]);
 galEl.addEventListener('pointerdown',e=>e.stopPropagation());
