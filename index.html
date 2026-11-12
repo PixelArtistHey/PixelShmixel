@@ -178,17 +178,47 @@ textarea.field{height:auto;padding:7px;resize:vertical}
 .done{font-size:13px;word-break:break-word;text-align:center}
 .hint.warn{color:#a4281c;font-weight:600}
 @media(max-width:700px){.exgrid{grid-template-columns:1fr}}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.gcard{position:relative;display:flex;flex-direction:column;gap:5px;border:2px solid var(--line);background:var(--win2);border-radius:3px;padding:6px;min-width:0}
-.gcard.on{outline:3px solid var(--accent);outline-offset:1px}
-.gopen{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0;touch-action:manipulation}
-.gth{height:100px;display:flex;align-items:center;justify-content:center;background:var(--checker);border:1px solid var(--line);overflow:hidden}
-.gth img{max-width:100%;max-height:100%;image-rendering:pixelated;display:block}
-.gcard b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gcard small{color:var(--muted);font-size:12px}
-.gmore{position:absolute;right:10px;top:10px;background:var(--win)}
-.gnew{align-items:center;justify-content:center;min-height:160px;cursor:pointer;border-style:dashed;background:transparent;font:inherit;color:inherit;touch-action:manipulation}
-.gnew span{font-size:38px;line-height:1}
+.gallery{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:var(--chrome2);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gallery[hidden]{display:none}
+.ghead{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:10px 16px;background:var(--chrome);border-bottom:2px solid var(--line)}
+.ghead .gl,.ghead .gr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ghead .gr{margin-left:auto;justify-content:flex-end}
+.ghead h1{font-size:22px;line-height:1;margin:0 8px 0 4px;font-weight:600;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.ghead h1 small{font-size:13px;color:var(--muted);font-weight:400}
+.ghead .field{height:36px}
+.gsearch{width:min(200px,40vw)}
+.gal.small .gd{display:none}
+.gbody{flex:1;overflow:auto;padding:18px 18px 28px;display:flex;flex-direction:column;gap:16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.gal.small{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gcard{position:relative;display:flex;flex-direction:column;border:2px solid var(--line);background:var(--win);border-radius:3px;box-shadow:3px 3px 0 rgba(0,0,0,.25);min-width:0;overflow:hidden}
+.gcard.on{box-shadow:0 0 0 3px var(--accent),3px 3px 0 3px rgba(0,0,0,.25)}
+.gopen{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;display:block;width:100%;touch-action:manipulation;-webkit-touch-callout:none}
+.gopen:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.gth{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--win2);border-bottom:2px solid var(--line);padding:12px;overflow:hidden}
+.gal.small .gth{padding:8px}
+.gth img{max-width:100%;max-height:100%;display:block;background:var(--checker);box-shadow:0 0 0 1px rgba(43,46,59,.4)}
+.gth img.px{image-rendering:pixelated}
+.gth i{font-style:normal;color:var(--muted);font-size:12px}
+.ginfo{display:flex;flex-direction:column;gap:3px;padding:8px 46px 10px 10px;min-width:0}
+.gcard b{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gal.small .gcard b{font-size:13px}
+.gcard small{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gmore{position:absolute;right:8px;bottom:10px;background:var(--win)}
+.gbadge{position:absolute;left:8px;top:8px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--line);font-size:12px;padding:2px 7px;border-radius:2px;pointer-events:none}
+.gcheck{display:none;position:absolute;right:9px;top:9px;width:28px;height:28px;border:2px solid var(--line);border-radius:50%;background:var(--win);pointer-events:none;align-items:center;justify-content:center;font-size:16px;line-height:1}
+.gal.picking .gcheck{display:flex}
+.gal.picking .gmore{display:none}
+.gcard.picked{box-shadow:0 0 0 3px var(--accent),3px 3px 0 3px rgba(0,0,0,.25)}
+.gcard.picked .gcheck{background:var(--accent)}
+.gcard.picked .gcheck::after{content:'✓'}
+.gnew{align-items:center;justify-content:center;gap:6px;min-height:200px;cursor:pointer;border-style:dashed;background:rgba(237,237,242,.55);box-shadow:none;font:inherit;color:inherit;touch-action:manipulation}
+.gal.small .gnew{min-height:150px}
+.gnew span{font-size:46px;line-height:1}
+.gempty{text-align:center;color:var(--muted);padding:30px 10px;margin:0}
+.gfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 16px;border-top:2px solid var(--line);background:var(--chrome)}
+.gfoot[hidden]{display:none}
+.gpick b{font-size:15px}
 .namebtn{border:0;background:transparent;font-size:13px;color:var(--ink);opacity:.85;max-width:230px;min-width:48px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 8px;border-radius:2px;cursor:pointer;flex:0 1 auto;touch-action:manipulation}
 .namebtn:active{background:var(--chrome2)}
 .stage.focus .win{display:none}
@@ -382,6 +412,20 @@ body.m-mini #winTools,body.m-mini #winPal{display:flex!important}
   </div>
 </footer>
 
+<div class="gallery" id="gallery" hidden role="region" aria-label="Галерея">
+  <div class="ghead">
+    <div class="gl"><button class="btn" id="gBack">← К рисунку</button>
+    <h1>Галерея <small id="gCount"></small></h1></div>
+    <div class="gr"><input class="field gsearch" id="gSearch" type="search" placeholder="Найти по названию" autocomplete="off" aria-label="Найти работу по названию">
+    <select class="field" id="gSort" aria-label="Порядок работ"><option value="t">Свежие</option><option value="name">По названию</option><option value="size">Большие</option></select>
+    <div class="seg" role="group" aria-label="Размер карточек"><button class="btn small" data-gsz="l">Крупно</button><button class="btn small" data-gsz="s">Мелко</button></div>
+    <button class="btn" id="gSel">Выбрать</button>
+    <button class="btn primary" id="gNew">＋ Новая работа</button></div>
+  </div>
+  <div class="gbody" id="gBody"><div id="gDaily"></div><div class="gal" id="gGrid"></div><p class="gempty" id="gEmpty" hidden></p></div>
+  <div class="gfoot" id="gFoot"><span class="fine" id="gInfo"></span><span class="grow"></span><button class="btn" id="gBackup">Копия всех работ…</button><button class="btn" id="gFile">Открыть файл…</button></div>
+  <div class="gfoot gpick" id="gPick" hidden><b id="gPickN"></b><span class="grow"></span><button class="btn" id="gPickDup">Сделать копии</button><button class="btn" id="gPickDel">Удалить…</button><button class="btn primary" id="gPickDone">Готово</button></div>
+</div>
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="loupe" id="loupe"><i class="now"></i><i class="was"></i></div>
@@ -392,7 +436,10 @@ body.m-mini #winTools,body.m-mini #winPal{display:flex!important}
 const $=s=>document.querySelector(s);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const MAXS=512;
+/* холст до 4096 по стороне и до 2048×2048 по площади (1920×1080, 2560×1440 влезают): дальше памяти iPad не хватит */
+const MAXS=4096,MAXA=4194304,BIG=1048576;
+const sizeOk=(w,h)=>w>=1&&h>=1&&w<=MAXS&&h<=MAXS&&w*h<=MAXA;
+const asU8C=a=>a instanceof Uint8ClampedArray?a:ArrayBuffer.isView(a)?new Uint8ClampedArray(a.buffer,a.byteOffset,a.byteLength):new Uint8ClampedArray(a);
 
 /* ---------- pixel icons ---------- */
 const ICONS={
@@ -548,6 +595,7 @@ function sizeAux(){for(const c of[comp,tmp,oni,pcomp]){c.width=doc.w;c.height=do
 /* k — шаг движения слоёв (0 = как нарисовано). При проигрывании и в GIF слой с движением сдвигается на k×скорость.
    «Выходит с другой стороны» — рисуем слой плиткой; «уезжает за край» — рисуем и то, что лежит за краем холста */
 function composite(f,ctx,k=0){
+  if(ctx===cctx)compOk=f===st.frame&&!k;
   ctx.clearRect(0,0,doc.w,doc.h);const F=st.float,W=doc.w,H=doc.h;
   doc.layers.forEach((L,l)=>{if(!L.visible||L.opacity<=0)return;
     const c=doc.cels[l][f];tctx.putImageData(new ImageData(c,W,H),0,0);
@@ -599,8 +647,45 @@ function drawBg(ox,oy,dw,dh,z){
 }
 function resize(){const r=stage.getBoundingClientRect();dpr=window.devicePixelRatio||1;VW=r.width;VH=r.height;view.width=Math.round(VW*dpr);view.height=Math.round(VH*dpr);view.style.width=VW+'px';view.style.height=VH+'px';requestRender()}
 new ResizeObserver(resize).observe(stage);
-function requestRender(){if(rq)return;rq=true;requestAnimationFrame(()=>{rq=false;render()})}
-function drawTinted(f,color,alpha,x0,y0,dw,dh){composite(f,octx);octx.globalCompositeOperation='source-atop';octx.globalAlpha=.55;octx.fillStyle=color;octx.fillRect(0,0,doc.w,doc.h);octx.globalCompositeOperation='source-over';octx.globalAlpha=1;vctx.globalAlpha=alpha;vctx.drawImage(oni,x0,y0,dw,dh);vctx.globalAlpha=1}
+/* что поменялось с прошлого кадра экрана: all — что угодно (по умолчанию), rect — только активный слой под кистью (DRK),
+   float — только то, что «в руке». Пан, зум, курсор и бегущая рамка не меняют рисунок и ничего не пересобирают */
+let RQ={all:true,rect:false,float:false},DRK=null,compOk=false,compVer=0,docVer=0;
+function schedule(){if(rq)return;rq=true;requestAnimationFrame(()=>{rq=false;const q=RQ;RQ={all:false,rect:false,float:false};render(q)})}
+function requestRender(){RQ.all=true;docVer++;schedule()}
+function requestView(){schedule()}
+function requestStroke(){RQ.rect=true;schedule()}
+function requestFloat(){RQ.float=true;schedule()}
+/* слои текущего кадра держим готовыми картинками (только на больших холстах — на маленьких пересобрать всё дешевле) */
+const LC=[];
+const useLC=()=>{const A=doc.w*doc.h;return A>=65536&&doc.layers.length*A<=48e6};
+function lcFor(l){let o=LC[l];if(!o){const cv=document.createElement('canvas');o=LC[l]={cv,x:cv.getContext('2d'),c:null}}
+  if(o.cv.width!==doc.w||o.cv.height!==doc.h){o.cv.width=doc.w;o.cv.height=doc.h;o.c=null}return o}
+function lcDrop(){for(const o of LC)if(o){o.cv.width=o.cv.height=0;o.c=null}LC.length=0}
+function compMain(q){
+  const f=st.frame;
+  if(st.playing){composite(f,cctx,playStep);return}
+  if(!q.all&&!q.rect&&!q.float&&compOk)return;
+  if(!useLC()){if(LC.length)lcDrop();composite(f,cctx);compVer++;DRK=null;return}
+  const W=doc.w,H=doc.h,F=st.float;if(LC.length>doc.layers.length){for(const o of LC.splice(doc.layers.length))if(o){o.cv.width=o.cv.height=0}}
+  doc.layers.forEach((L,l)=>{if(!L.visible||L.opacity<=0)return;const o=lcFor(l),c=doc.cels[l][f];
+    if(q.all||o.c!==c){o.x.putImageData(new ImageData(c,W,H),0,0);o.c=c}
+    else if(q.rect&&DRK&&l===st.layer){const r=DRK,x0=clamp(r.x0,0,W-1),y0=clamp(r.y0,0,H-1),x1=clamp(r.x1,0,W-1),y1=clamp(r.y1,0,H-1);
+      if(x1>=x0&&y1>=y0)o.x.putImageData(new ImageData(c,W,H),0,0,x0,y0,x1-x0+1,y1-y0+1)}});
+  cctx.clearRect(0,0,W,H);
+  doc.layers.forEach((L,l)=>{if(!L.visible||L.opacity<=0)return;let src=LC[l].cv;
+    if(F&&F.l===l&&F.f===f){tctx.clearRect(0,0,W,H);tctx.drawImage(src,0,0);tctx.drawImage(F.canvas,F.x,F.y);src=tmp}
+    cctx.globalAlpha=L.opacity;cctx.globalCompositeOperation=L.blend||'source-over';cctx.drawImage(src,0,0)});
+  cctx.globalAlpha=1;cctx.globalCompositeOperation='source-over';compOk=true;compVer++;DRK=null}
+function dpx(x,y){const r=DRK;if(!r)DRK={x0:x,y0:y,x1:x,y1:y};else{if(x<r.x0)r.x0=x;else if(x>r.x1)r.x1=x;if(y<r.y0)r.y0=y;else if(y>r.y1)r.y1=y}
+  const t=TRK;if(x<t.x0)t.x0=x;if(x>t.x1)t.x1=x;if(y<t.y0)t.y0=y;if(y>t.y1)t.y1=y}
+const TRK={x0:1e9,y0:1e9,x1:-1,y1:-1};
+function trkStart(){TRK.x0=TRK.y0=1e9;TRK.x1=TRK.y1=-1}
+function trkRect(){return TRK.x1<0?null:{x0:TRK.x0,y0:TRK.y0,x1:TRK.x1,y1:TRK.y1}}
+const ONC=new Map();
+function drawTinted(f,color,alpha,x0,y0,dw,dh){let o=ONC.get(color);if(!o){const cv=document.createElement('canvas');o={cv,x:cv.getContext('2d'),k:''};ONC.set(color,o)}
+  const key=f+':'+docVer+':'+doc.w+'x'+doc.h;
+  if(o.k!==key){if(o.cv.width!==doc.w||o.cv.height!==doc.h){o.cv.width=doc.w;o.cv.height=doc.h}const x=o.x;composite(f,x);x.globalCompositeOperation='source-atop';x.globalAlpha=.55;x.fillStyle=color;x.fillRect(0,0,doc.w,doc.h);x.globalCompositeOperation='source-over';x.globalAlpha=1;o.k=key}
+  vctx.globalAlpha=alpha;if(dw<doc.w)vctx.imageSmoothingEnabled=true;vctx.drawImage(o.cv,x0,y0,dw,dh);vctx.imageSmoothingEnabled=false;vctx.globalAlpha=1}
 function maskPath(m,w,h){
   const p=new Path2D(),g=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&m[y*w+x]===1;
   for(let y=0;y<=h;y++){let s=null;for(let x=0;x<=w;x++){const e=x<w&&g(x,y-1)!==g(x,y);if(e&&s===null)s=x;else if(!e&&s!==null){p.moveTo(s,y);p.lineTo(x,y);s=null}}}
@@ -615,7 +700,7 @@ function antsPath(){
   else if(st.sel){k='s'+selVer;m=st.sel;w=doc.w;h=doc.h}else return null;
   if(antsC.k!==k)antsC={k,p:maskPath(m,w,h)};return{p:antsC.p,ox,oy};
 }
-setInterval(()=>{if(st.sel||st.float||stroke?.prevMask){st.ants++;requestRender()}},140);
+setInterval(()=>{if(st.sel||st.float||stroke?.prevMask){st.ants++;requestView()}},140);
 /* то, что вышло за край холста (спилл активного слоя и «плавающий» фрагмент), видно бледным силуэтом */
 function drawCanvasAt(c,cx,cy,cw,ch,x0,y0,z){
   const a=Math.max(0,Math.floor(-x0/z)-cx),b=Math.max(0,Math.floor(-y0/z)-cy),a2=Math.min(cw,Math.ceil((VW-x0)/z)-cx),b2=Math.min(ch,Math.ceil((VH-y0)/z)-cy);
@@ -684,8 +769,10 @@ function ckBarUI(){const bar=$('#chkBar'),R=CK.res;
   bar.querySelectorAll('[data-cv]').forEach(b=>b.setAttribute('aria-pressed',CK.view===b.dataset.cv))}
 function setCheck(on){CK.on=!!on;$('#chkBar').hidden=!CK.on;$('#checkBtn').setAttribute('aria-pressed',CK.on);if(!CK.on){CK.res=null;CK.pair=null;CK.view=''}else ckRun();requestRender()}
 let vsrc=null,vsctx=null;
+let vsKey='';
 function viewSource(){
   if(!CK.on||!CK.view)return comp;
+  const key=CK.view+':'+compVer+':'+st.layer;if(vsrc&&vsKey===key&&vsrc.width===doc.w&&vsrc.height===doc.h)return vsrc;vsKey=key;
   if(!vsrc){vsrc=document.createElement('canvas');vsctx=vsrc.getContext('2d',{willReadFrequently:true})}
   if(vsrc.width!==doc.w||vsrc.height!==doc.h){vsrc.width=doc.w;vsrc.height=doc.h}
   if(CK.view==='bw'){const im=cctx.getImageData(0,0,doc.w,doc.h),d=im.data;
@@ -734,19 +821,23 @@ $('#chkBar').addEventListener('click',e=>{const b=e.target.closest('button');if(
   if(b.dataset.ck){const k=b.dataset.ck;CK.show[k]=!CK.show[k];ckBarUI();requestRender()}
   else if(b.dataset.cv){CK.view=CK.view===b.dataset.cv?'':b.dataset.cv;ckBarUI();requestRender()}
   else if(b.id==='ckSim')ckSimilarDialog();else if(b.id==='ckHelp')ckHelp();else if(b.id==='ckClose')setCheck(false)});
-function render(){
+function render(q){
+  q=q||{all:true};if(q.all)docVer++;
   syncSelBar();
   vctx.setTransform(dpr,0,0,dpr,0,0);vctx.clearRect(0,0,VW,VH);
   const z=st.zoom,x0=st.panX,y0=st.panY,dw=doc.w*z,dh=doc.h*z;
   const tiles=st.tile?[-1,0,1]:[0];
   vctx.imageSmoothingEnabled=false;
-  composite(st.frame,cctx,st.playing?playStep:0);
+  compMain(q);
   const SIL=CK.on&&CK.view==='sil';
   for(const ty of tiles)for(const tx of tiles){if(SIL){vctx.fillStyle='#E6E8EF';vctx.fillRect(x0+tx*dw,y0+ty*dh,dw,dh)}else drawBg(x0+tx*dw,y0+ty*dh,dw,dh,z)}
   const n=doc.frames.length;
+  if((!st.onion||n<2)&&ONC.size){for(const o of ONC.values())o.cv.width=o.cv.height=0;ONC.clear()}
   if(st.onion&&n>1&&!st.playing&&!SIL){drawTinted((st.frame-1+n)%n,'#e0443a',.4,x0,y0,dw,dh);if(n>2)drawTinted((st.frame+1)%n,'#3a8de0',.3,x0,y0,dw,dh)}
   const SRC=viewSource();
+  if(z<1){vctx.imageSmoothingEnabled=true;vctx.imageSmoothingQuality='high'}
   for(const ty of tiles)for(const tx of tiles){if(tx||ty)vctx.globalAlpha=.85;vctx.drawImage(SRC,x0+tx*dw,y0+ty*dh,dw,dh);vctx.globalAlpha=1}
+  vctx.imageSmoothingEnabled=false;
   if(!SIL)drawGhosts(x0,y0,z,dw,dh);
   drawChecks(x0,y0,z);
   /* тонкая сетка пикселей: невидима на обычном зуме, плавно проявляется и становится полной на st.gridZ (по умолчанию 2000%) */
@@ -793,13 +884,15 @@ function render(){
     else vctx.strokeRect(x0+(hover.x-o)*z+.75,y0+(hover.y-o)*z+.75,s*z-1.5,s*z-1.5);
   }
   if(prev.el&&!prev.play)drawPrevFrom(comp);
+  if(thumbQ.size){for(const f of thumbQ)if(f===st.frame&&compOk)thumbFrom(f,comp);else drawThumbNow(f);thumbQ.clear()}
 }
 function updateZoomLabel(){$('#zoomLbl').textContent=Math.round(st.zoom*100)+'%'}
-function zoomAt(z,cx,cy){z=clamp(z,.25,128);const ux=(cx-st.panX)/st.zoom,uy=(cy-st.panY)/st.zoom;st.zoom=z;st.panX=Math.round(cx-ux*z);st.panY=Math.round(cy-uy*z);updateZoomLabel();requestRender()}
-const ZL=[.25,.5,1,2,3,4,6,8,10,12,16,20,24,32,48,64,96,128];
+const ZMIN=.05,fitZ=z=>z>=1?Math.floor(z):Math.max(ZMIN,Math.floor(z*100)/100);
+function zoomAt(z,cx,cy){z=clamp(z,ZMIN,128);const ux=(cx-st.panX)/st.zoom,uy=(cy-st.panY)/st.zoom;st.zoom=z;st.panX=Math.round(cx-ux*z);st.panY=Math.round(cy-uy*z);updateZoomLabel();requestView()}
+const ZL=[.05,.1,.125,.25,.33,.5,.67,1,2,3,4,6,8,10,12,16,20,24,32,48,64,96,128];
 function zoomStep(d,cx=VW/2,cy=VH/2){let i=ZL.findIndex(v=>v>=st.zoom-1e-6);if(i<0)i=ZL.length-1;if(d>0)i=ZL[i]>st.zoom+1e-6?i:i+1;else i=i-1;zoomAt(ZL[clamp(i,0,ZL.length-1)],cx,cy)}
-function snapZoom(cx,cy){const z=st.zoom>=1?Math.round(st.zoom):(st.zoom>=.5?.5:.25);zoomAt(z,cx,cy)}
-function fitView(){const r=stage.getBoundingClientRect();let z=Math.min((r.width-32)/doc.w,(r.height-32)/doc.h);z=z>=1?Math.floor(z):(z>=.5?.5:.25);st.zoom=z;st.panX=Math.round((r.width-doc.w*z)/2);st.panY=Math.round((r.height-doc.h*z)/2);updateZoomLabel();requestRender()}
+function snapZoom(cx,cy){const z=st.zoom>=1?Math.round(st.zoom):Math.max(ZMIN,Math.round(st.zoom*100)/100);zoomAt(z,cx,cy)}
+function fitView(){const r=stage.getBoundingClientRect();let z=Math.min((r.width-32)/doc.w,(r.height-32)/doc.h);z=fitZ(z);st.zoom=z;st.panX=Math.round((r.width-doc.w*z)/2);st.panY=Math.round((r.height-doc.h*z)/2);updateZoomLabel();requestRender()}
 
 /* ---------- painting ---------- */
 let P=null;
@@ -811,8 +904,8 @@ function setPx(x,y,c){
   if(P.dither===1&&(x+y)%2)return;if(P.dither===2&&(x%2||y%2))return;
   const d=P.d,i=p*4;
   if(P.shade){if(P.visited[p]||d[i+3]===0)return;const k=palIdx.get(hexOf([d[i],d[i+1],d[i+2]]));if(k===undefined)return;const nh=palette[k+P.shade];if(!nh)return;P.visited[p]=1;c=rgbOf(nh)}
-  if(P.lock){if(d[i+3]===0||c[3]===0)return;d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];return}
-  d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=c[3];
+  if(P.lock){if(d[i+3]===0||c[3]===0)return;dpx(x,y);d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];return}
+  dpx(x,y);d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=c[3];
 }
 function mirrors(x,y){const p=[[x,y]];if(st.mx)p.push([doc.w-1-x,y]);if(st.my)p.push([x,doc.h-1-y]);if(st.mx&&st.my)p.push([doc.w-1-x,doc.h-1-y]);return p}
 function plot(x,y,c){for(const[a,b]of mirrors(x,y))setPx(a,b,c)}
@@ -828,7 +921,7 @@ function disk(s){let d=diskC.get(s);if(d)return d;
 function brush(x,y,c){const s=st.size,o=Math.floor((s-1)/2);
   if(st.shape==='round'&&s>2){for(const[i,j]of disk(s).pts)plot(x-o+i,y-o+j,c);return}
   for(let j=0;j<s;j++)for(let i=0;i<s;i++)plot(x-o+i,y-o+j,c)}
-function restorePx(b,x,y){for(let[a,c]of mirrors(x,y)){[a,c]=wrap(a,c);if(a<0||c<0||a>=doc.w||c>=doc.h)continue;const p=c*doc.w+a,i=p*4;P.d[i]=b[i];P.d[i+1]=b[i+1];P.d[i+2]=b[i+2];P.d[i+3]=b[i+3];if(P.visited)P.visited[p]=0}}
+function restorePx(b,x,y){for(let[a,c]of mirrors(x,y)){[a,c]=wrap(a,c);if(a<0||c<0||a>=doc.w||c>=doc.h)continue;const p=c*doc.w+a,i=p*4;dpx(a,c);P.d[i]=b[i];P.d[i+1]=b[i+1];P.d[i+2]=b[i+2];P.d[i+3]=b[i+3];if(P.visited)P.visited[p]=0}}
 function bres(x0,y0,x1,y1,cb){let dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1,err=dx+dy;for(;;){cb(x0,y0);if(x0===x1&&y0===y1)break;const e2=2*err;if(e2>=dy){err+=dy;x0+=sx}if(e2<=dx){err+=dx;y0+=sy}}}
 function ellipsePts(x0,y0,x1,y1){
   const out=[],Pt=(x,y)=>out.push([x,y]);
@@ -994,9 +1087,14 @@ function smartMask(M,d,W,H){
   for(let y=0;y<h;y++){sub.set(d.subarray(((y0+y)*W+x0)*4,((y0+y)*W+x1)*4),y*w*4);
     for(let x=0;x<w;x++){const q=y*w+x;if(M[(y0+y)*W+x0+x]){init[q]=1;if(x===0||y===0||x===w-1||y===h-1)anc[q]=1}else{hard[q]=1;anc[q]=1;out++}}}
   if(!out){const t=Math.max(1,Math.round(Math.min(w,h)*.03));for(let q=0;q<n;q++){const x=q%w,y=q/w|0;if(x<t||y<t||x>=w-t||y>=h-t)init[q]=0}}
-  const R=segObject(sub,w,h,{hard,init,anchor:anc});if(!R.mask)return null;
+  let mask,sw=w,sh=h;
+  if(n>262144){const k=Math.sqrt(262144/n);sw=Math.max(1,Math.round(w*k));sh=Math.max(1,Math.round(h*k));
+    const dn=a=>{const o=new Uint8Array(sw*sh);for(let y=0;y<sh;y++){const yy=Math.min(h-1,Math.floor((y+.5)*h/sh));for(let x=0;x<sw;x++)o[y*sw+x]=a[yy*w+Math.min(w-1,Math.floor((x+.5)*w/sw))]}return o};
+    const R=segObject(resampleArea(sub,w,h,sw,sh),sw,sh,{hard:dn(hard),init:dn(init),anchor:dn(anc)});if(!R.mask)return null;mask=R.mask}
+  else{const R=segObject(sub,w,h,{hard,init,anchor:anc});if(!R.mask)return null;mask=R.mask}
   const res=new Uint8Array(W*H);let kept=0;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(R.mask[y*w+x]){res[(y0+y)*W+x0+x]=1;kept++}
+  for(let y=0;y<h;y++){const my=sw===w?y:Math.min(sh-1,Math.floor(y*sh/h));for(let x=0;x<w;x++){const mx=sw===w?x:Math.min(sw-1,Math.floor(x*sw/w));
+    if(mask[my*sw+mx]&&!hard[y*w+x]&&sub[(y*w+x)*4+3]){res[(y0+y)*W+x0+x]=1;kept++}}}
   return kept?res:null}
 /* быстрые кнопки над холстом, пока что-то выделено или «в руке» */
 /* ---------- масштаб того, что «в руке» ----------
@@ -1019,14 +1117,14 @@ function scaleFloatTo(nw,nh,fast,pos){
   const{d,m}=renderSrc(S,nw,nh,fast);
   F.data=d;F.mask=m;F.w=nw;F.h=nh;F.whole=false;
   if(pos){F.x=pos.x;F.y=pos.y}else{F.x=Math.round(cx-nw/2);F.y=Math.round(cy-nh/2)}
-  buildFloatCanvas();syncSelBar();requestRender()}
+  buildFloatCanvas();syncSelBar();if(fast)requestFloat();else requestRender()}
 function scaleBy(k){const F=st.float;if(!F||!F.src)return;const S=F.src,a=S.w/S.h;let nw=Math.max(1,Math.round(F.w*k));if(nw===F.w)nw+=k>1?1:-1;nw=Math.max(1,nw);scaleFloatTo(nw,Math.max(1,Math.round(nw/a)))}
 function scaleFit(){const F=st.float;if(!F||!F.src)return;const S=F.src;let k=Math.min(doc.w/S.w,doc.h/S.h);if(k>=1&&S.rs==='sharp')k=Math.floor(k);
   const nw=Math.max(1,Math.round(S.w*k)),nh=Math.max(1,Math.round(S.h*k));scaleFloatTo(nw,nh,false,{x:Math.round((doc.w-nw)/2),y:Math.round((doc.h-nh)/2)});showFloat()}
 /* если кусок «в руке» не виден целиком, отдаляем холст так, чтобы были видны и он, и холст */
 function showFloat(){const F=st.float;if(!F)return;const r=stage.getBoundingClientRect(),x0=Math.min(0,F.x),y0=Math.min(0,F.y),x1=Math.max(doc.w,F.x+F.w),y1=Math.max(doc.h,F.y+F.h);
   const z=st.zoom,vis=st.panX+x0*z>=0&&st.panY+y0*z>=0&&st.panX+x1*z<=r.width&&st.panY+y1*z<=r.height;if(vis)return;
-  let nz=Math.min((r.width-80)/(x1-x0),(r.height-140)/(y1-y0));nz=nz>=1?Math.floor(nz):(nz>=.5?.5:.25);
+  let nz=Math.min((r.width-80)/(x1-x0),(r.height-140)/(y1-y0));nz=fitZ(nz);
   st.zoom=nz;st.panX=Math.round((r.width-(x1-x0)*nz)/2-x0*nz);st.panY=Math.round((r.height-(y1-y0)*nz)/2-y0*nz+30);updateZoomLabel();requestRender()}
 function handleAt(p){const F=st.float;if(!F||!F.src||st.playing)return null;const z=st.zoom,X0=st.panX+F.x*z,Y0=st.panY+F.y*z,X1=X0+F.w*z,Y1=Y0+F.h*z,big=Math.min(X1-X0,Y1-Y0)>=60;
   const C=[[X0,Y0,-1,-1],[X1,Y0,1,-1],[X0,Y1,-1,1],[X1,Y1,1,1]];
@@ -1219,7 +1317,7 @@ function beginStroke(x,y,pointerId,ptype,opts){
   if(tool==='pencil'||tool==='eraser')brush(x,y,color);
   else if(tool==='fill')floodFill(x,y,color);
   else shapeUpdate(x,y);
-  changed();
+  strokeChanged();
 }
 function selPreview(x,y){stroke.last=[x,y];stroke.prevMask=rectMask(stroke.start[0],stroke.start[1],x,y);stroke.pv++;requestRender()}
 function addPoint(x,y){
@@ -1231,12 +1329,12 @@ function addPoint(x,y){
 function strokeMove(x,y){
   const s=stroke;if(!s)return;
   if(s.tool==='picker'){pickAt(x,y,s.secondary);return}
-  if(s.tool==='floatmove'){const F=st.float;if(!F)return;const dx=x-s.start[0],dy=y-s.start[1];if(dx||dy)s.moved=true;F.x=s.fx+dx;F.y=s.fy+dy;requestRender();return}
+  if(s.tool==='floatmove'){const F=st.float;if(!F)return;const dx=x-s.start[0],dy=y-s.start[1];if(dx||dy)s.moved=true;F.x=s.fx+dx;F.y=s.fy+dy;requestFloat();return}
   if(s.tool==='select'){if(s.last[0]!==x||s.last[1]!==y)selPreview(x,y);return}
   if(s.tool==='lasso'){const l=s.pts[s.pts.length-1];if(l[0]!==x||l[1]!==y){s.pts.push([x,y]);requestRender()}return}
   if(s.tool==='pencil'||s.tool==='eraser'){const[lx,ly]=s.last;if(lx===x&&ly===y)return;bres(lx,ly,x,y,(px,py)=>addPoint(px,py));s.last=[x,y]}
   else if(s.tool!=='fill')shapeUpdate(x,y);
-  changed();
+  if(s.tool==='move')changed();else strokeChanged();
 }
 function shapeUpdate(x,y){
   const s=stroke,[sx,sy]=s.start,c=s.color;
@@ -1246,7 +1344,8 @@ function shapeUpdate(x,y){
       const base={x:0,y:0,w,h,d:b},r=reextent(s.sb?[base,s.sb]:[base],dx,dy,w,h,d);d.sp=r.sp;s.lost=r.lost;return}
     d.fill(0);
     for(let yy=0;yy<h;yy++){let ty=yy+dy;if(st.tile)ty=((ty%h)+h)%h;if(ty<0||ty>=h)continue;for(let xx=0;xx<w;xx++){let tx=xx+dx;if(st.tile)tx=((tx%w)+w)%w;if(tx<0||tx>=w)continue;const si=(yy*w+xx)*4,di=(ty*w+tx)*4;d[di]=b[si];d[di+1]=b[si+1];d[di+2]=b[si+2];d[di+3]=b[si+3]}}return}
-  P.d.set(s.before);
+  if(s.shR){restoreRect(P.d,s.before,s.shR)}else P.d.set(s.before);
+  trkStart();
   if(s.tool==='line')bres(sx,sy,x,y,(px,py)=>brush(px,py,c));
   else if(s.tool==='rect'){const x0=Math.min(sx,x),x1=Math.max(sx,x),y0=Math.min(sy,y),y1=Math.max(sy,y);
     if(st.filled){for(let yy=y0;yy<=y1;yy++)for(let xx=x0;xx<=x1;xx++)plot(xx,yy,c)}
@@ -1254,7 +1353,10 @@ function shapeUpdate(x,y){
   else if(s.tool==='ellipse'){const pts=ellipsePts(sx,sy,x,y);
     if(st.filled){const rows=new Map();for(const[px,py]of pts){const r=rows.get(py);if(!r)rows.set(py,[px,px]);else{r[0]=Math.min(r[0],px);r[1]=Math.max(r[1],px)}}for(const[py,[a,b]]of rows)for(let px=a;px<=b;px++)plot(px,py,c)}
     else for(const[px,py]of pts)brush(px,py,c)}
+  s.shR=trkRect();
 }
+function restoreRect(d,b,r){const W=doc.w;for(let y=r.y0;y<=r.y1;y++){const a=(y*W+r.x0)*4,e=(y*W+r.x1+1)*4;d.set(b.subarray(a,e),a)}dpx(r.x0,r.y0);dpx(r.x1,r.y1)}
+function strokeChanged(){requestStroke();const f=stroke&&stroke.f!=null?stroke.f:st.frame;if(!thumbTimer)thumbTimer=setTimeout(()=>{thumbTimer=null;drawThumb(f)},120)}
 function sameArr(a,b){if(a.length!==b.length)return false;for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true}
 function endStroke(){
   const s=stroke;if(!s)return;stroke=null;if(s.loupe)hideLoupe();
@@ -1270,7 +1372,7 @@ function endStroke(){
   if(s.before){const d=cel(s.l,s.f),mv=s.tool==='move',spc=mv&&!spEq(d.sp,s.sb);
     if(!sameArr(d,s.before)||spc){const e={type:'cel',l:s.l,f:s.f,before:s.before,after:d.slice()};if(mv){e.sb=s.sb||null;e.sa=d.sp||null}pushUndo(e)}
     if(mv){noteSpill(s.sb,d.sp);if(s.lost)toast(LOSTMSG)}}
-  changed(true);
+  changed(true,s.tool!=='move');
 }
 function cancelStroke(){
   const s=stroke;if(!s)return;stroke=null;if(s.loupe)hideLoupe();P=null;
@@ -1286,22 +1388,41 @@ function pickAt(x,y,secondary){
 }
 
 /* ---------- undo ---------- */
-function snap(){return{w:doc.w,h:doc.h,layers:doc.layers.map(l=>({...l})),frames:doc.frames.map(f=>({...f})),tags:doc.tags.map(t=>({...t})),cels:doc.cels.map(r=>r.map(cloneCel)),mo:{...(doc.mo||{wrap:true,len:0})},layer:st.layer,frame:st.frame}}
+/* снимок документа для «Отменить». collect запоминает, какой копией стал каждый слой; во втором снимке нетронутые слои
+   берут ту же копию — на большом холсте это вдвое меньше памяти */
+function snap(reuse,collect){
+  const cp=c=>{const k=reuse&&reuse.get(c);if(k&&k.length===c.length&&spEq(k.sp,c.sp)&&sameArr(k,c))return k;const n=cloneCel(c);if(collect)collect.set(c,n);return n};
+  return{w:doc.w,h:doc.h,layers:doc.layers.map(l=>({...l})),frames:doc.frames.map(f=>({...f})),tags:doc.tags.map(t=>({...t})),cels:doc.cels.map(r=>r.map(cp)),mo:{...(doc.mo||{wrap:true,len:0})},layer:st.layer,frame:st.frame}}
 function restoreSnap(s){const resized=s.w!==doc.w||s.h!==doc.h;doc={w:s.w,h:s.h,layers:s.layers.map(l=>({...l})),frames:s.frames.map(f=>({...f})),tags:s.tags.map(t=>({...t})),cels:s.cels.map(r=>r.map(cloneCel)),mo:{...(s.mo||{wrap:true,len:0})}};st.layer=s.layer;st.frame=s.frame;sizeAux();if(resized)fitView()}
 const UNDO_CAP=160*1024*1024;
-function entryBytes(e){if(e.bytes==null){if(e.type==='cel')e.bytes=e.before.length+e.after.length+spBytes(e.sb)+(e.sa!==e.sb?spBytes(e.sa):0);else{let n=0;for(const k of['before','after'])for(const r of e[k].cels)for(const c of r)n+=c.length+spBytes(c.sp);e.bytes=n}}return e.bytes}
+function entryBytes(e){if(e.bytes==null){if(e.type==='cel')e.bytes=e.before.length+e.after.length+spBytes(e.sb)+(e.sa!==e.sb?spBytes(e.sa):0);else{let n=0;const seen=new Set();for(const k of['before','after'])for(const r of e[k].cels)for(const c of r){if(seen.has(c))continue;seen.add(c);n+=c.length+spBytes(c.sp)}e.bytes=n}}return e.bytes}
+/* у шага «слой изменился» оставляем только прямоугольник, где пиксели правда другие */
+function shrinkCel(e){
+  if(e.type!=='cel'||e.r!==undefined||!e.before||!e.after||e.before.length!==e.after.length||e.before.length!==doc.w*doc.h*4)return;
+  const W=doc.w,H=doc.h,a=e.before,b=e.after,al=!(a.byteOffset&3)&&!(b.byteOffset&3);
+  const A=al?new Uint32Array(a.buffer,a.byteOffset,W*H):null,B=al?new Uint32Array(b.buffer,b.byteOffset,W*H):null;
+  let x0=W,y0=H,x1=-1,y1=-1;
+  for(let y=0;y<H;y++){const o=y*W;let lx=-1,rx=-1;
+    if(al){for(let x=0;x<W;x++)if(A[o+x]!==B[o+x]){lx=x;break}if(lx<0)continue;for(let x=W-1;x>=lx;x--)if(A[o+x]!==B[o+x]){rx=x;break}}
+    else{for(let x=0;x<W;x++){const i=(o+x)*4;if(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2]||a[i+3]!==b[i+3]){if(lx<0)lx=x;rx=x}}if(lx<0)continue}
+    if(lx<x0)x0=lx;if(rx>x1)x1=rx;if(y<y0)y0=y;y1=y}
+  e.w0=W;
+  if(x1<0){e.r=null;e.before=e.after=new Uint8ClampedArray(0);return}
+  const r={x:x0,y:y0,w:x1-x0+1,h:y1-y0+1};e.r=r;e.before=cropRect(a,W,r);e.after=cropRect(b,W,r)}
+function cropRect(d,W,r){const o=new Uint8ClampedArray(r.w*r.h*4);for(let j=0;j<r.h;j++){const s0=((r.y+j)*W+r.x)*4;o.set(d.subarray(s0,s0+r.w*4),j*r.w*4)}return o}
+function putRect(d,W,r,src){for(let j=0;j<r.h;j++)d.set(src.subarray(j*r.w*4,(j+1)*r.w*4),((r.y+j)*W+r.x)*4)}
 /* история хранится в памяти: ограничиваем и числом шагов, и объёмом, чтобы большие рисунки не валили вкладку */
-function pushUndo(e){undoStack.push(e);redoStack.length=0;let tot=0;for(const x of undoStack)tot+=entryBytes(x);
+function pushUndo(e){shrinkCel(e);undoStack.push(e);redoStack.length=0;let tot=0;for(const x of undoStack)tot+=entryBytes(x);
   while(undoStack.length>1&&(undoStack.length>80||tot>UNDO_CAP))tot-=entryBytes(undoStack.shift());updateUndoUI()}
-function docOp(fn){if(st.playing)stopPlay();commitFloat();const before=snap();fn();pushUndo({type:'doc',before,after:snap()});structureChanged()}
-function applyEntry(e,which){if(e.type==='cel'){const c=doc.cels[e.l][e.f];c.set(e[which]);if(e.sb!==undefined)c.sp=(which==='before'?e.sb:e.sa)||null;st.layer=e.l;st.frame=e.f}else restoreSnap(e[which]);structureChanged()}
+function docOp(fn){if(st.playing)stopPlay();commitFloat();const m=new Map(),before=snap(null,m);fn();pushUndo({type:'doc',before,after:snap(m)});structureChanged()}
+function applyEntry(e,which){if(e.type==='cel'){const c=doc.cels[e.l][e.f];if(e.r===undefined)c.set(e[which]);else if(e.r&&e.w0===doc.w)putRect(c,doc.w,e.r,e[which]);if(e.sb!==undefined)c.sp=(which==='before'?e.sb:e.sa)||null;st.layer=e.l;st.frame=e.f}else restoreSnap(e[which]);structureChanged()}
 function undo(){if(stroke)return;commitFloat();const e=undoStack.pop();if(!e){toast('Отменять нечего');return}applyEntry(e,'before');redoStack.push(e);updateUndoUI()}
 function redo(){if(stroke)return;commitFloat();const e=redoStack.pop();if(!e)return;applyEntry(e,'after');undoStack.push(e);updateUndoUI()}
 function updateUndoUI(){$('#undoBtn').disabled=$('#cbUndo').disabled=!undoStack.length;$('#redoBtn').disabled=$('#cbRedo').disabled=!redoStack.length}
 
 /* ---------- change propagation ---------- */
 let thumbTimer=null;
-function changed(final){requestRender();const f=stroke&&stroke.f!=null?stroke.f:st.frame;if(final){drawThumb(f);scheduleAutosave();updateSpillMarks();if(CK.on)ckSchedule();tlNote();markDay()}else if(!thumbTimer)thumbTimer=setTimeout(()=>{thumbTimer=null;drawThumb(f)},120)}
+function changed(final,onlyStroke){if(onlyStroke)requestStroke();else requestRender();const f=stroke&&stroke.f!=null?stroke.f:st.frame;if(final){drawThumb(f);scheduleAutosave();updateSpillMarks();if(CK.on)ckSchedule();tlNote();markDay()}else if(!thumbTimer)thumbTimer=setTimeout(()=>{thumbTimer=null;drawThumb(f)},120)}
 function structureChanged(){st.layer=clamp(st.layer,0,doc.layers.length-1);st.frame=clamp(st.frame,0,doc.frames.length-1);if(st.activeTag>=doc.tags.length)st.activeTag=-1;renderLayers();renderFrames();renderTags();frameSelected();updateUndoUI();updateMeta();requestRender();scheduleAutosave();if(CK.on)ckSchedule();tlNote()}
 function updateMeta(){$('#sizeBtn').textContent=`${doc.w}×${doc.h}`;$('#stFrames').textContent=`Кадр ${st.frame+1} / ${doc.frames.length}`;$('#stFps').textContent=`FPS ${Math.round(1000/(doc.frames[st.frame]?.dur||100))}`;$('#metaPos').textContent=hover&&hover.x>=0&&hover.y>=0&&hover.x<doc.w&&hover.y<doc.h?`${hover.x}, ${hover.y}`:''}
 
@@ -1309,7 +1430,7 @@ function updateMeta(){$('#sizeBtn').textContent=`${doc.w}×${doc.h}`;$('#stFrame
 const toolsEl=$('#tools');
 TOOLS.forEach(t=>{const b=document.createElement('button');b.className='btn tool';b.dataset.tool=t.id;b.setAttribute('aria-label',t.name);b.title=`${t.name} (${t.key})`;b.innerHTML=icon(t.id);b.onclick=()=>setTool(t.id);toolsEl.append(b)});
 function setTool(id){if(!KEEP_FLOAT.includes(id))commitFloat();st.tool=id;toolsEl.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===id));renderOptions();requestRender()}
-function setSize(n){st.size=clamp(n,1,32);const v=$('#sizeVal');if(v)v.textContent=st.size;requestRender()}
+function setSize(n){st.size=clamp(n,1,64);const v=$('#sizeVal');if(v)v.textContent=st.size;requestRender()}
 function renderOptions(){
   const t=st.tool,T=TOOLS.find(x=>x.id===t);let h=`<span class="opt-title">${T.name}</span>`;
   const chip=(k,label)=>`<button class="btn small" data-chip="${k}" aria-pressed="${st[k]}">${label}</button>`;
@@ -1491,12 +1612,15 @@ function renderFrames(){
   const s=Math.min(32/doc.w,32/doc.h);
   doc.frames.forEach((F,f)=>{const b=document.createElement('button');b.className='frame';b.setAttribute('aria-label',`Кадр ${f+1}`);
     const t=tagOf(f);if(t){const bar=document.createElement('i');bar.className='tagbar';bar.style.background=t.color;b.append(bar)}
-    const c=document.createElement('canvas');c.width=doc.w;c.height=doc.h;c.style.width=Math.max(1,doc.w*s)+'px';c.style.height=Math.max(1,doc.h*s)+'px';
+    const c=document.createElement('canvas'),ts=Math.min(1,96/Math.max(doc.w,doc.h));c.width=Math.max(1,Math.round(doc.w*ts));c.height=Math.max(1,Math.round(doc.h*ts));c.style.width=Math.max(1,doc.w*s)+'px';c.style.height=Math.max(1,doc.h*s)+'px';
     const n=document.createElement('span');n.textContent=f+1;b.append(c,n);
     b.onclick=()=>{if(st.playing)stopPlay();commitFloat();st.frame=f;frameSelected()};
     strip.append(b);thumbs.push(c);drawThumb(f)});
 }
-function drawThumb(f){const c=thumbs[f];if(c)composite(f,c.getContext('2d'))}
+const thumbQ=new Set();
+function drawThumb(f){const c=thumbs[f];if(!c)return;if(c.width===doc.w&&c.height===doc.h){composite(f,c.getContext('2d'));return}thumbQ.add(f);requestView()}
+function thumbFrom(f,src){const c=thumbs[f];if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height)}
+function drawThumbNow(f){const c=thumbs[f];if(!c)return;if(c.width===doc.w&&c.height===doc.h){composite(f,c.getContext('2d'));return}composite(f,pctx);thumbFrom(f,pcomp)}
 function drawAllThumbs(){thumbs.forEach((_,f)=>drawThumb(f))}
 function frameSelected(){const kids=$('#strip').children;for(let i=0;i<kids.length;i++)kids[i].classList.toggle('on',i===st.frame);
   $('#dur').value=doc.frames[st.frame].dur;updateMeta();requestRender();if(!st.playing){updateSpillMarks();if(CK.on)ckSchedule();kids[st.frame]?.scrollIntoView({inline:'nearest',block:'nearest'})}}
@@ -1600,7 +1724,7 @@ stage.addEventListener('pointerdown',e=>{
 });
 stage.addEventListener('pointermove',e=>{
   const p=local(e),rec=ptrs.get(e.pointerId);
-  if(e.pointerType!=='touch'){const[hx,hy]=toDoc(p);if(!hover||hover.x!==hx||hover.y!==hy){hover={x:hx,y:hy};updateMeta();requestRender()}}
+  if(e.pointerType!=='touch'){const[hx,hy]=toDoc(p);if(!hover||hover.x!==hx||hover.y!==hy){hover={x:hx,y:hy};updateMeta();requestView()}}
   if(!rec)return;rec.x=p.x;rec.y=p.y;
   if(hold&&hold.id===e.pointerId&&Math.hypot(p.x-hold.x,p.y-hold.y)>8)cancelHold();
   if(stroke&&stroke.loupe&&stroke.pointerId===e.pointerId){pickScreen(p.x,p.y);return}
@@ -1608,8 +1732,8 @@ stage.addEventListener('pointermove',e=>{
   if(rec.type==='touch'&&tap&&Math.hypot(p.x-rec.sx,p.y-rec.sy)>10)tap.moved=true;
   if(fgest){const ts=touchList();if(ts.length>=2)moveFgest(ts[0],ts[1]);return}
   if(gesture){const ts=touchList();if(ts.length>=2){const[a,b]=ts,d=Math.hypot(a.x-b.x,a.y-b.y)||1,m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
-      const z=clamp(gesture.z0*d/gesture.d0,.25,128);st.zoom=z;st.panX=m.x-(gesture.m0.x-gesture.px0)/gesture.z0*z;st.panY=m.y-(gesture.m0.y-gesture.py0)/gesture.z0*z;gesture.last=m;updateZoomLabel();requestRender()}return}
-  if(panning&&panning.id===e.pointerId){st.panX+=p.x-panning.x;st.panY+=p.y-panning.y;panning.x=p.x;panning.y=p.y;requestRender();return}
+      const z=clamp(gesture.z0*d/gesture.d0,ZMIN,128);st.zoom=z;st.panX=m.x-(gesture.m0.x-gesture.px0)/gesture.z0*z;st.panY=m.y-(gesture.m0.y-gesture.py0)/gesture.z0*z;gesture.last=m;updateZoomLabel();requestView()}return}
+  if(panning&&panning.id===e.pointerId){st.panX+=p.x-panning.x;st.panY+=p.y-panning.y;panning.x=p.x;panning.y=p.y;requestView();return}
   if(stroke&&stroke.pointerId===e.pointerId){const evs=e.getCoalescedEvents?e.getCoalescedEvents():[];if(evs.length)for(const ev of evs)strokeMove(...toDoc(local(ev)));else strokeMove(...toDoc(p))}
 });
 function onUp(e,cancel){
@@ -1624,7 +1748,7 @@ function onUp(e,cancel){
 }
 stage.addEventListener('pointerup',e=>onUp(e,false));
 stage.addEventListener('pointercancel',e=>onUp(e,true));
-stage.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!ptrs.has(e.pointerId)){hover=null;updateMeta();requestRender()}});
+stage.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!ptrs.has(e.pointerId)){hover=null;updateMeta();requestView()}});
 let wheelSnap=null;
 stage.addEventListener('wheel',e=>{e.preventDefault();const p=local(e);
   if(e.ctrlKey||e.metaKey){zoomAt(st.zoom*Math.exp(-e.deltaY*.01),p.x,p.y);clearTimeout(wheelSnap);wheelSnap=setTimeout(()=>snapZoom(p.x,p.y),250)}
@@ -1633,6 +1757,7 @@ stage.addEventListener('wheel',e=>{e.preventDefault();const p=local(e);
 document.addEventListener('gesturestart',e=>e.preventDefault());
 addEventListener('keydown',e=>{
   if(!$('#modal').hidden){if(e.key==='Escape')closeModal();return}
+  if(GAL.open){const inp=e.target.matches('input,textarea,select');if(e.key==='Escape'&&cur&&!inp)closeGallery();else if((e.metaKey||e.ctrlKey)&&!inp)e.preventDefault();return}
   if(e.target.matches('input,textarea,select'))return;
   const mod=e.metaKey||e.ctrlKey;
   if(e.code==='Tab'&&!mod&&!e.altKey){e.preventDefault();if(st.mode!=='normal')setMode('normal');else setFocus(!st.focus);return}
@@ -1976,7 +2101,9 @@ async function rmbgDialog(){
   if(st.playing)stopPlay();
   const T=await rmbgTarget();
   if(!T){if(T===null&&doc.layers[st.layer].visible)toast('Тут пока нечего чистить: на слое пусто');return}
-  const sel=T.kind==='sel',Wk=sel?T.S:segWork(T.S,T.dw,T.dh),w=Wk.w,h=Wk.h,n=w*h,dw=T.dw,dh=T.dh,L=doc.layers[st.layer];
+  const sel=T.kind==='sel',Wk=segWork(T.S,T.dw,T.dh),w=Wk.w,h=Wk.h,n=w*h,dw=T.dw,dh=T.dh,L=doc.layers[st.layer],same=w===dw&&h===dh;
+  const scaleM=(a,aw,ah,bw,bh)=>{if(aw===bw&&ah===bh)return a;const o=new Uint8Array(bw*bh);for(let y=0;y<bh;y++){const yy=Math.min(ah-1,Math.floor((y+.5)*ah/bh));for(let x=0;x<bw;x++)o[y*bw+x]=a[yy*aw+Math.min(aw-1,Math.floor((x+.5)*aw/bw))]}return o};
+  const affW=sel?scaleM(T.aff,dw,dh,w,h):null;
   const prep=segPrep(Wk.d,w,h),base=new Uint8Array(n),init=new Uint8Array(n),anc=new Uint8Array(n),opq=new Uint8Array(n),seeds=new Uint8Array(n);
   for(let p=0;p<n;p++)opq[p]=Wk.d[p*4+3]>=128?1:0;
   let edgeBg=true;
@@ -1984,7 +2111,7 @@ async function rmbgDialog(){
     for(let p=0;p<n;p++){const x=p%w,y=p/w|0,r=x<t||y<t||x>=w-t||y>=h-t;init[p]=r?0:1;if(r){anc[p]=1;rn++;ro+=opq[p]}}
     /* по краям в основном прозрачно — это уже вырезанный спрайт, фон не угадываем, ждём тапа */
     if(ro<Math.max(4,rn*.5)){edgeBg=false;init.fill(1)}}
-  const OR=sel?{d:Wk.d,m:null}:renderSrc(T.S,dw,dh,false),orig=OR.d,om=OR.m;
+  const OR=sel?{d:T.S.d,m:null}:renderSrc(T.S,dw,dh,false),orig=OR.d,om=OR.m;
   let bias=0,holes=false,view='mark',R=null,keep=null,remD=new Uint8Array(dw*dh),nRem=0,busy=true,drag=null;
   const what=T.kind==='float'?`То, что в руке: ${dw}×${dh}`:sel?`Выделенное место на слое «${esc(L.name)}»`:`Весь слой «${esc(L.name)}»`;
   showModal(`<h2>Убрать фон</h2><p class="hint">${what}</p>
@@ -2004,7 +2131,7 @@ async function rmbgDialog(){
     else{if(full||!R)R=segObject(Wk.d,w,h,{prep,hard,init,anchor:a,holes});
       let lab=R.lab||null;if(lab&&R.M&&bias)lab=segCut(prep,R.M,hard,bias);
       keep=(lab&&segFinish(prep,lab,a,holes,hard))||new Uint8Array(n)}
-    if(sel){for(let p=0;p<n;p++)remD[p]=opq[p]&&T.aff[p]&&!keep[p]?1:0}
+    if(sel){const kd=scaleM(keep,w,h,dw,dh);for(let q=0;q<dw*dh;q++)remD[q]=orig[q*4+3]>=128&&T.aff[q]&&!kd[q]?1:0}
     else{const km=renderSrc(maskSrc(T.S,keep,w,h),dw,dh,false).m;for(let q=0;q<dw*dh;q++)remD[q]=om[q]&&orig[q*4+3]&&!km[q]?1:0}
     nRem=0;for(let q=0;q<remD.length;q++)nRem+=remD[q]};
   const draw=()=>{const im=new ImageData(dw,dh),o=im.data;
@@ -2023,7 +2150,7 @@ async function rmbgDialog(){
   /* тап и проведение пальцем: отметки в рабочем размере (у большой картинки один пиксель превью — целый блочок) */
   const at=e=>{const r=cv.getBoundingClientRect();return[Math.floor((e.clientX-r.left)/r.width*dw),Math.floor((e.clientY-r.top)/r.height*dh)]};
   const mark=(x,y,v)=>{if(x<0||y<0||x>=dw||y>=dh)return;const x0=Math.floor(x*w/dw),x1=Math.max(x0+1,Math.floor((x+1)*w/dw)),y0=Math.floor(y*h/dh),y1=Math.max(y0+1,Math.floor((y+1)*h/dh));
-    for(let yy=y0;yy<y1;yy++)for(let xx=x0;xx<x1;xx++){const p=yy*w+xx;if(opq[p]&&(!sel||T.aff[p]))seeds[p]=v}
+    for(let yy=y0;yy<y1;yy++)for(let xx=x0;xx<x1;xx++){const p=yy*w+xx;if(opq[p]&&(!sel||affW[p]))seeds[p]=v}
     cx.fillStyle=v===1?'#ff3d8b':'#3ddc84';cx.fillRect(x,y,1,1)};
   cv.onpointerdown=e=>{if(busy)return;e.preventDefault();const[x,y]=at(e);if(x<0||y<0||x>=dw||y>=dh)return;const q=y*dw+x;
     if(!orig[q*4+3]||(om&&!om[q]))return;if(sel&&!T.aff[q]){toast('Это за выделением: его не трогаю');return}
@@ -2036,7 +2163,7 @@ async function rmbgDialog(){
   $('#rbHoles').onchange=e=>{holes=e.target.checked;run(false)};
   $('#sheet').querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{view=b.dataset.rv;sync();draw();info()});
   $('#rbReset').onclick=()=>{seeds.fill(0);bias=0;holes=false;$('#rbBias').value='0';$('#rbHoles').checked=false;R=null;run(true)};
-  $('#rbGo').onclick=()=>{if(busy||!nRem||!keep)return;const k=keep;closeModal();rmbgApply(T,k,w,h)};
+  $('#rbGo').onclick=()=>{if(busy||!nRem||!keep)return;const k=keep;closeModal();if(sel)rmbgApply(T,scaleM(k,w,h,dw,dh),dw,dh);else rmbgApply(T,k,w,h)};
   sync();run(true)}
 function rmbgApply(T,keep,w,h){
   if(T.kind==='sel'){const c=cel(),W=doc.w,before=c.slice(),ns=new Uint8Array(W*doc.h);let k=0;
@@ -2154,7 +2281,7 @@ function adjustPixels(src,dst,a,m){
 function adjustDialog(){
   commitFloat();if(stopIfHidden())return;
   const a={hue:0,sat:0,bri:0,con:0,inv:false},o={'Кадры':'one'},m=st.sel;
-  const before=snap(),targets=()=>(o['Кадры']==='all'?doc.frames.map((_,f)=>[st.layer,f]):[[st.layer,st.frame]]);
+  const smap=new Map(),before=snap(null,smap),targets=()=>(o['Кадры']==='all'?doc.frames.map((_,f)=>[st.layer,f]):[[st.layer,st.frame]]);
   let done=false;const orig=new Map(),origSp=new Map();doc.frames.forEach((_,f)=>{orig.set(f,doc.cels[st.layer][f].slice());origSp.set(f,doc.cels[st.layer][f].sp||null)});
   const apply=()=>{doc.frames.forEach((_,f)=>{const c=doc.cels[st.layer][f];c.set(orig.get(f));c.sp=origSp.get(f)});for(const[l,f]of targets()){const c=doc.cels[l][f];adjustPixels(orig.get(f),c,a,m);const s0=origSp.get(f);if(s0&&!m){const d2=new Uint8ClampedArray(s0.d.length);adjustPixels(s0.d,d2,a,null);c.sp={...s0,d:d2}}}requestRender()};
   const sl=(k,l,min,max)=>`<label>${l} <input type="range" data-k="${k}" min="${min}" max="${max}" value="0"><span class="val" id="v_${k}">0</span></label>`;
@@ -2168,7 +2295,7 @@ function adjustDialog(){
   $('#sheet').querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{a[r.dataset.k]=+r.value;$('#v_'+r.dataset.k).textContent=r.value;apply()});
   $('#aInv').onchange=e=>{a.inv=e.target.checked;apply()};
   $('#aReset').onclick=()=>{Object.assign(a,{hue:0,sat:0,bri:0,con:0,inv:false});$('#sheet').querySelectorAll('input[type=range]').forEach(r=>{r.value=0;$('#v_'+r.dataset.k).textContent='0'});$('#aInv').checked=false;apply()};
-  $('#aOk').onclick=()=>{done=true;closeModal();pushUndo({type:'doc',before,after:snap()});structureChanged()};
+  $('#aOk').onclick=()=>{done=true;closeModal();pushUndo({type:'doc',before,after:snap(smap)});structureChanged()};
 }
 
 /* ---------- text ---------- */
@@ -2209,32 +2336,36 @@ function toB64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromChar
 function fromB64(b){const s=atob(b),a=new Uint8ClampedArray(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
 /* пока выделение «в руке», его пиксели вынуты из слоя: при сохранении подмешиваем их, чтобы ничего не потерялось.
    То, что лежит за краем холста, едет в проект отдельным списком spills (старые версии его просто не читают) */
-function serialize(){
-  const F=st.float,live=F&&doc.cels[F.l]&&doc.cels[F.l][F.f],spills=[];
+function serialize(bin){
+  const F=st.float,live=F&&doc.cels[F.l]&&doc.cels[F.l][F.f],spills=[],enc=bin?(a=>a):toB64;
   const cels=doc.cels.map((r,l)=>r.map((c,f)=>{let d=c,sp=c.sp||null;
     if(live&&l===F.l&&f===F.f){d=c.slice();sp=foldFloat(d,F,sp).sp}
-    if(sp)spills.push({l,f,x:sp.x,y:sp.y,w:sp.w,h:sp.h,d:toB64(sp.d)});
-    return toB64(d)}));
-  const o={app:'pixelnya',v:3,name:cur?cur.name:'',w:doc.w,h:doc.h,layers:doc.layers,frames:doc.frames,tags:doc.tags,cels,palette};
+    if(sp)spills.push({l,f,x:sp.x,y:sp.y,w:sp.w,h:sp.h,d:enc(sp.d)});
+    return enc(d)}));
+  const o={app:'pixelnya',v:3,name:cur?cur.name:'',w:doc.w,h:doc.h,layers:doc.layers,frames:doc.frames,tags:doc.tags,cels,palette};if(bin)o.bin=true;
   if(doc.layers.some(L=>L.motion))o.mo=doc.mo;
   if(spills.length)o.spills=spills;return o;
 }
+/* сохранённая работа: старые — текстом (JSON), новые — как есть, с сырыми пикселями */
+const storedObj=v=>v==null?null:typeof v==='string'?JSON.parse(v):v;
+function jsonForm(v){const o=storedObj(v);if(!o||!o.bin)return o;const t=a=>typeof a==='string'?a:toB64(asU8C(a));
+  const r={...o,cels:o.cels.map(x=>x.map(t))};delete r.bin;if(Array.isArray(o.spills))r.spills=o.spills.map(q=>({...q,d:t(q.d)}));return r}
 function decodeProject(o){
   if(!o||o.app!=='pixelnya'||!Array.isArray(o.cels)||!Array.isArray(o.layers)||!Array.isArray(o.frames))throw new Error('bad');
-  const w=o.w|0,h=o.h|0;if(w<1||h<1||w>MAXS||h>MAXS)throw new Error('bad');
-  const n=w*h*4,cels=o.cels.map(r=>r.map(s=>{const a=fromB64(s);if(a.length!==n)throw new Error('bad');return a}));
+  const w=o.w|0,h=o.h|0;if(!sizeOk(w,h))throw new Error('bad');
+  const n=w*h*4,cels=o.cels.map(r=>r.map(s=>{const a=typeof s==='string'?fromB64(s):asU8C(s);if(a.length!==n)throw new Error('bad');return a}));
   const spills=[];
   if(Array.isArray(o.spills))for(const q of o.spills){try{
     const l=q.l|0,f=q.f|0,sw=q.w|0,sh=q.h|0,sx=q.x|0,sy=q.y|0;
     if(l<0||f<0||l>=cels.length||f>=cels[l].length||sw<1||sh<1||sw>8192||sh>8192)continue;
-    const d=fromB64(q.d);if(d.length!==sw*sh*4)continue;
+    const d=typeof q.d==='string'?fromB64(q.d):asU8C(q.d);if(d.length!==sw*sh*4)continue;
     for(let j=0;j<sh;j++){const ty=sy+j;if(ty<0||ty>=h)continue;for(let i=0;i<sw;i++){const tx=sx+i;if(tx>=0&&tx<w)d.fill(0,(j*sw+i)*4,(j*sw+i)*4+4)}}
     spills.push({l,f,x:sx,y:sy,w:sw,h:sh,d})}catch{}}
   return{name:typeof o.name==='string'?o.name:'',w,h,layers:o.layers,frames:o.frames,tags:Array.isArray(o.tags)?o.tags:[],cels,spills,palette:o.palette,mo:o.mo};
 }
 function readMotion(m){if(!m||typeof m!=='object')return{};const vx=clamp(q4(+m.vx||0),-16,16),vy=clamp(q4(+m.vy||0),-16,16);return vx||vy?{motion:{vx,vy}}:{}}
 function applyDocData(d){
-  const w=d.w|0,h=d.h|0;if(w<1||h<1||w>MAXS||h>MAXS)throw new Error('bad');
+  const w=d.w|0,h=d.h|0;if(!sizeOk(w,h))throw new Error('bad');
   const n=w*h*4;
   if(!d.layers.length||!d.frames.length||d.cels.length!==d.layers.length||d.cels.some(r=>r.length!==d.frames.length||r.some(a=>a.length!==n)))throw new Error('bad');
   const nf=d.frames.length,blends=BLENDS.map(b=>b[0]);
@@ -2507,7 +2638,7 @@ const safeName=n=>String(n||'sprite').replace(/[\\/:*?"<>|]+/g,'_').trim()||'spr
 function saveDialog(){exportDialog('ase')}
 const isImg=u=>(u[0]===0x89&&u[1]===0x50)||(u[0]===0xFF&&u[1]===0xD8)||(u[0]===0x47&&u[1]===0x49&&u[2]===0x46)||(u[0]===0x42&&u[1]===0x4D)||(u[0]===0x52&&u[1]===0x49&&u[2]===0x46&&u[8]===0x57);
 function imageFileToData(f,name){return new Promise((res,rej)=>{const url=URL.createObjectURL(f),img=new Image();
-  img.onload=()=>{URL.revokeObjectURL(url);const w=img.naturalWidth,h=img.naturalHeight;if(w>MAXS||h>MAXS){rej({userMsg:`Картинка ${w}×${h}, а максимум ${MAXS}×${MAXS}`});return}
+  img.onload=()=>{URL.revokeObjectURL(url);const w=img.naturalWidth,h=img.naturalHeight;if(!sizeOk(w,h)){rej({userMsg:`Картинка ${w}×${h} слишком большая для холста: можно до ${MAXS} по стороне и до 2048×2048 по площади. Её можно вставить в работу: Правка → «Вставить картинку»`});return}
     const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0);
     res({w,h,layers:[newLayer(name||'Картинка')],frames:[{dur:100}],tags:[],cels:[[new Uint8ClampedArray(x.getImageData(0,0,w,h).data)]],palette:null})};
   img.onerror=()=>{URL.revokeObjectURL(url);rej({userMsg:'Не получилось открыть картинку'})};img.src=url})}
@@ -2602,22 +2733,26 @@ function resizeDoc(W,H,anchor,scale){
 }
 function sizeDialog(mode,first,name){
   let m=mode||'new',W=doc.w,H=doc.h,anchor=4,scale=false;
-  const presets=[8,16,24,32,48,64,128,256];
+  const presets=[[8,8],[16,16],[24,24],[32,32],[48,48],[64,64],[128,128],[256,256],[320,180],[640,360],[1280,720],[1920,1080]];
   const draw=()=>{
     showModal(`<h2>${first?'Какого размера будет рисунок?':'Размер холста'}</h2>
     ${first?'':`<div class="tabs"><button class="btn small" data-t="new" aria-pressed="${m==='new'}">Новый холст</button><button class="btn small" data-t="resize" aria-pressed="${m==='resize'}">Изменить текущий</button></div>`}
-    <div class="presets">${presets.map(n=>`<button class="btn small" data-p="${n}" aria-pressed="${W===n&&H===n}">${n}×${n}</button>`).join('')}</div>
-    <div class="wh"><label>Ширина <input type="number" class="field num" id="nw" min="1" max="512" value="${W}"></label><label>Высота <input type="number" class="field num" id="nh" min="1" max="512" value="${H}"></label></div>
+    <div class="presets">${presets.map(([a,b])=>`<button class="btn small" data-p="${a===b?a:a+'x'+b}" aria-pressed="${W===a&&H===b}">${a}×${b}</button>`).join('')}</div>
+    <div class="wh"><label>Ширина <input type="number" class="field num" id="nw" min="1" max="${MAXS}" value="${W}"></label><label>Высота <input type="number" class="field num" id="nh" min="1" max="${MAXS}" value="${H}"></label></div>
+    <p class="hint" id="nBig"></p>
     ${m==='resize'?`<label class="check"><input type="checkbox" id="nScale" ${scale?'checked':''}> Растянуть рисунок под новый размер</label>
       ${scale?'':`<p class="hint">С какой стороны добавлять или обрезать место</p><div class="anchor">${[...Array(9)].map((_,i)=>`<button class="btn small" data-a="${i}" aria-pressed="${i===anchor}" aria-label="Привязка ${i+1}">${i===anchor?'●':''}</button>`).join('')}</div>`}`:''}
     <p class="hint">${m==='new'?(first?'Размер потом можно поменять кнопкой с размером вверху.':'Новая работа появится в Галерее, а прежняя останется там.'):'Слои и кадры сохранятся. Передумаешь — нажми «Отменить».'}</p>
     <div class="actions">${first?'':'<button class="btn" data-close>Отмена</button>'}<button class="btn primary" id="nOk">${m==='new'?'Создать':'Применить'}</button></div>`);
     const sh=$('#sheet');
     sh.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{m=b.dataset.t;W=doc.w;H=doc.h;draw()});
-    sh.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{W=H=+b.dataset.p;draw()});
+    sh.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.p.split('x');W=+a;H=+(c||a);draw()});
     sh.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{anchor=+b.dataset.a;draw()});
-    $('#nw').oninput=e=>{W=clamp(Math.round(+e.target.value)||1,1,MAXS)};
-    $('#nh').oninput=e=>{H=clamp(Math.round(+e.target.value)||1,1,MAXS)};
+    const big=()=>{const e=$('#nBig'),ok=$('#nOk');if(!e)return;const over=W*H>MAXA;
+      e.textContent=over?`Слишком большой: ${W}×${H}. Можно до ${MAXS} по стороне и до 2048×2048 по площади (например, 1920×1080 или 2560×1440)`:W*H>=BIG?'Большой холст. Рисовать можно как обычно, но каждый слой и кадр занимает много памяти iPad: лучше обойтись десятком слоёв и несколькими кадрами':'';
+      e.classList.toggle('warn',over);ok.disabled=over};
+    $('#nw').oninput=e=>{W=clamp(Math.round(+e.target.value)||1,1,MAXS);big()};
+    $('#nh').oninput=e=>{H=clamp(Math.round(+e.target.value)||1,1,MAXS);big()};big();
     const sc=$('#nScale');if(sc)sc.onchange=()=>{scale=sc.checked;draw()};
     $('#nOk').onclick=()=>{closeModal();
       if(m==='new'){newWork(W,H,name);return}
@@ -2635,6 +2770,8 @@ function showHelp(){showModal(`<h2>Жесты и клавиши</h2><dl class="k
   <dt>Лассо</dt><dd>Обведи объект с запасом: с включённым «Точно по объекту» выделится только он, без фона вокруг. Граница ищется там, где цвет объекта сменяется цветом фона, даже если фон пёстрый</dd>
   <dt>Убрать фон</dt><dd>Кнопка «Убрать фон» над холстом (когда что-то выделено или «в руке») или Правка → «Убрать фон». Работает с тем, что в руке, с выделенным местом или со всем слоем. В окне видно розовым, что уберётся; тап по картинке поправляет: по фону — убрать, по нужному — оставить. Ползунок решает, убирать смелее или осторожнее</dd>
   <dt>Край холста</dt><dd>Слой можно двигать за край холста. Что вышло за край, не пропадает: видно бледным силуэтом, и оно вернётся, если сдвинуть слой назад. Спрятать силуэт: кнопка с рамкой внизу справа или меню «Вид»</dd>
+  <dt>Галерея</dt><dd>Кнопка «Галерея» вверху открывает все работы на весь экран. Тап по карточке открывает работу, «⋯» или долгое нажатие — переименовать, копия, таймлапс, удалить. «Выбрать» — отметить несколько и удалить или скопировать разом. Поиск по названию и порядок — вверху. Вернуться к рисунку: «← К рисунку» или Esc</dd>
+  <dt>Большой холст</dt><dd>Холст может быть до 4096 по стороне и до 2048×2048 по площади: 1920×1080, 2560×1440 и т.п. Такой холст можно отдалить сильнее 25%, при отдалении он показывается сглаженно. Каждый слой и кадр большого холста занимает много памяти iPad, поэтому лучше обходиться десятком слоёв и несколькими кадрами</dd>
   <dt>Угол холста</dt><dd>Две кнопки слева внизу: «Только рисунок» прячет всё, «Только главное» оставляет инструменты и палитру. Нажми ещё раз — вернётся всё</dd>
   <dt>Отразить вид</dt><dd>Клавиша F или кнопка внизу. Рисунок на экране зеркалится, чтобы взглянуть свежим глазом. Сам рисунок не меняется, рисовать можно как обычно</dd>
   <dt>Тени и света</dt><dd>Полоска в окне «Выбор цвета»: оттенки от текущего цвета, тени холоднее, света теплее. «+» добавляет их в палитру</dd>
@@ -2835,7 +2972,7 @@ function exportDialog(preset){
 $('#exportBtn').onclick=()=>exportDialog();
 
 /* ---------- storage: IndexedDB, falls back to Claude storage ---------- */
-const VERSION='3.7';
+const VERSION='3.8';
 const IDB=(()=>{let p=null;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('pixelnya',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
   const run=async(mode,fn)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('kv',mode),q=fn(t.objectStore('kv'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})};
   return{get:k=>run('readonly',s=>s.get(k)),set:(k,v)=>run('readwrite',s=>s.put(v,k)),del:k=>run('readwrite',s=>s.delete(k))}})();
@@ -2850,35 +2987,42 @@ const projKey=id=>'pixelnya:p:'+id,thumbKey=id=>'pixelnya:t:'+id;
 const saveLib=()=>kvSet('pixelnya:lib',JSON.stringify(lib));
 async function loadLib(){
   try{const L=JSON.parse(await kvGet('pixelnya:lib')||'null');
-    if(L&&Array.isArray(L.items)){lib={v:1,cur:L.cur||null,lastBackup:+L.lastBackup||0,snooze:+L.snooze||0,firstSeen:+L.firstSeen||0,items:L.items.filter(i=>i&&typeof i.id==='string').map(i=>({id:i.id,name:String(i.name||'Без названия'),w:i.w|0,h:i.h|0,fr:i.fr|0,ly:i.ly|0,t:+i.t||0}))};return}}catch{}
+    if(L&&Array.isArray(L.items)){lib={v:1,cur:L.cur||null,lastBackup:+L.lastBackup||0,snooze:+L.snooze||0,firstSeen:+L.firstSeen||0,items:L.items.filter(i=>i&&typeof i.id==='string').map(i=>({id:i.id,name:String(i.name||'Без названия'),w:i.w|0,h:i.h|0,fr:i.fr|0,ly:i.ly|0,t:+i.t||0,tv:i.tv|0}))};return}}catch{}
   /* первый запуск новой версии: переносим единственную работу из старого хранилища */
   try{const old=await kvGet('pixelnya:project');
     if(old){const o=JSON.parse(old),id=uid();
       if(await kvSet(projKey(id),old)){lib={v:1,cur:id,items:[{id,name:'Моя работа',w:o.w|0,h:o.h|0,fr:(o.frames||[]).length,ly:(o.layers||[]).length,t:Date.now()}]};await saveLib()}}}catch{}
 }
 function uniqueName(base){let n=base,k=2;const has=x=>lib.items.some(i=>i.name===x);while(has(n))n=`${base} ${k++}`;return n}
-function makeThumb(){
-  composite(0,pctx);const m=Math.max(doc.w,doc.h),k=m<=120?Math.max(1,Math.floor(120/m)):120/m;
-  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(doc.w*k));c.height=Math.max(1,Math.round(doc.h*k));
-  const x=c.getContext('2d');x.imageSmoothingEnabled=m>120;x.drawImage(pcomp,0,0,c.width,c.height);return c.toDataURL('image/png');
-}
+/* превью для Галереи: маленькие рисунки увеличены целым числом раз (пиксели чёткие), большие уменьшены до 320 */
+const THUMB=320;
+function thumbURL(src,w,h){const m=Math.max(w,h),k=m<=THUMB?Math.max(1,Math.floor(THUMB/m)):THUMB/m;
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+  const x=c.getContext('2d');x.imageSmoothingEnabled=m>THUMB;x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/png')}
+function makeThumb(){composite(0,pctx);return thumbURL(pcomp,doc.w,doc.h)}
+/* превью работы, которая сейчас не открыта: собираем первый кадр из сохранённых слоёв */
+function thumbFromData(d){const w=d.w,h=d.h,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),t=document.createElement('canvas');t.width=w;t.height=h;const tx=t.getContext('2d');
+  d.layers.forEach((L,l)=>{const a=d.cels[l]&&d.cels[l][0];if(!a||!L||L.visible===false)return;const op=L.opacity==null?1:+L.opacity;if(!(op>0))return;
+    tx.putImageData(new ImageData(a,w,h),0,0);x.globalAlpha=Math.min(1,op);x.globalCompositeOperation=typeof L.blend==='string'?L.blend:'source-over';x.drawImage(t,0,0)});
+  x.globalAlpha=1;x.globalCompositeOperation='source-over';return thumbURL(c,w,h)}
 async function saveNow(force){
   if(!booted||!cur||(!dirty&&!force))return;dirty=false;
   const item=cur,id=item.id;
   try{
-    const data=JSON.stringify(serialize());
+    const data=serialize(true);
     item.w=doc.w;item.h=doc.h;item.fr=doc.frames.length;item.ly=doc.layers.length;item.t=Date.now();
-    if(!await kvSet(projKey(id),data))throw new Error('store');
-    await kvSet(thumbKey(id),makeThumb());await saveLib();showSaved(true);
+    if(!await kvSet(projKey(id),data)&&!await kvSet(projKey(id),JSON.stringify(serialize())))throw new Error('store');
+    const th=makeThumb();await kvSet(thumbKey(id),th);item.tv=2;GAL.th.set(id,th);await saveLib();showSaved(true);
   }catch{dirty=true;showSaved(false);if(Date.now()-saveWarnT>30000){saveWarnT=Date.now();toast('Не получилось сохранить в память браузера. Сохрани файл вручную: «Сохранить как…»')}}
 }
 function showSaved(ok){const e=$('#stSave');if(!e)return;e.classList.toggle('bad',!ok);e.textContent=ok?'Сохранено '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'Не сохранено!'}
 const flushSave=()=>{clearTimeout(saveTimer);return saveNow()};
 function scheduleAutosave(){dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,1200)}
-function saveUI(){if(booted)kvSet('pixelnya:ui',JSON.stringify({grid:st.grid,gridN:st.gridN,gridZ:st.gridZ,bg:st.bg,tile:st.tile,prevScale:prev.scale,shape:st.shape,smart:st.smart,ins:st.ins,ghost:st.ghost,mode:st.mode,ramp:st.ramp,tlOn:st.tlOn,daily:st.daily,touch:st.touch,penSeen,ex:{fmt:st.ex.fmt,scale:st.ex.scale,layout:st.ex.layout},wins:WS}))}
+function saveUI(){if(booted)kvSet('pixelnya:ui',JSON.stringify({grid:st.grid,gridN:st.gridN,gridZ:st.gridZ,bg:st.bg,tile:st.tile,prevScale:prev.scale,shape:st.shape,smart:st.smart,ins:st.ins,ghost:st.ghost,mode:st.mode,ramp:st.ramp,tlOn:st.tlOn,daily:st.daily,gal:st.gal,touch:st.touch,penSeen,ex:{fmt:st.ex.fmt,scale:st.ex.scale,layout:st.ex.layout},wins:WS}))}
 function updateTitle(){const b=$('#nameBtn');if(b)b.textContent=cur?cur.name:'Пиксельня'}
 function resetHistory(){undoStack.length=0;redoStack.length=0;updateUndoUI()}
-function enterWork(item,d){
+function enterWork(item,d,stay){
+  if(!stay)closeGallery();
   applyDocData(d);cur=item;lib.cur=item.id;resetHistory();st.ex.name=item.name;
   renderPalette();structureChanged();fitView();updateTitle();clearTimeout(saveTimer);dirty=false;
 }
@@ -2889,36 +3033,40 @@ async function createWork(name,d){
 }
 const blankData=(w,h)=>({w,h,layers:[newLayer('Слой 1')],frames:[{dur:100}],tags:[],cels:[[new Uint8ClampedArray(w*h*4)]],palette:null});
 const newWork=(W,H,name)=>createWork(name||'Без названия',blankData(W,H));
-async function openWork(id){
-  const item=lib.items.find(i=>i.id===id);if(!item||(cur&&cur.id===id))return;
+async function openWork(id,stay){
+  const item=lib.items.find(i=>i.id===id);if(!item)return;if(cur&&cur.id===id){if(!stay)closeGallery();return}
   commitFloat();await flushSave();if(st.playing)stopPlay();
-  let d;try{d=decodeProject(JSON.parse(await kvGet(projKey(id))))}catch{toast('Эта работа повреждена и не открывается');return}
-  enterWork(item,d);await saveLib();
+  let d;try{d=decodeProject(storedObj(await kvGet(projKey(id))))}catch{toast('Эта работа повреждена и не открывается');return}
+  enterWork(item,d,stay);await saveLib();
 }
 function renameWork(id,after){
   const item=lib.items.find(i=>i.id===id);if(!item)return;
   askText('Название работы',item.name,v=>{item.name=(v.trim()||item.name).slice(0,60);if(cur&&cur.id===id){st.ex.name=item.name;updateTitle();scheduleAutosave()}saveLib();if(after)after()});
 }
-async function dupWork(id){
+async function dupWork(id,quiet){
   await flushSave();const item=lib.items.find(i=>i.id===id);if(!item)return;
   const data=await kvGet(projKey(id));if(!data){toast('Не получилось сделать копию');return}
   const nid=uid(),th=await kvGet(thumbKey(id));
   if(!await kvSet(projKey(nid),data)){toast('Не хватило места в памяти браузера');return}
   if(th)await kvSet(thumbKey(nid),th);
-  lib.items.unshift({...item,id:nid,name:uniqueName(item.name+' копия'),t:Date.now()});await saveLib();toast('Копия создана');
+  lib.items.unshift({...item,id:nid,name:uniqueName(item.name+' копия'),t:Date.now()});if(th)GAL.th.set(nid,th);await saveLib();if(!quiet)toast('Копия создана');
 }
-function confirmDelete(id){
-  const item=lib.items.find(i=>i.id===id);if(!item)return;
-  showModal(`<h2>Удалить «${esc(item.name)}»?</h2><p>Работа исчезнет из Галереи насовсем, вернуть её не получится. Если она нужна, сначала сохрани файл.</p><div class="actions"><button class="btn" id="dNo">Не удалять</button><button class="btn primary" id="dYes">Удалить</button></div>`);
-  $('#dNo').onclick=()=>galleryDialog();
-  $('#dYes').onclick=async()=>{
-    const wasCur=!!cur&&cur.id===id;lib.items=lib.items.filter(i=>i.id!==id);await kvDel(projKey(id));await kvDel(thumbKey(id));await tlClear(id);
-    if(wasCur){cur=null;lib.cur=null;clearTimeout(saveTimer);dirty=false;updateTitle()}
-    await saveLib();
-    if(wasCur){closeModal();const next=[...lib.items].sort((a,b)=>b.t-a.t)[0];if(next)await openWork(next.id);else sizeDialog('new',true)}
-    else galleryDialog();
-  };
+function confirmDelete(id){confirmDeleteMany([id])}
+function confirmDeleteMany(ids){
+  const items=ids.map(id=>lib.items.find(i=>i.id===id)).filter(Boolean);if(!items.length)return;
+  const one=items.length===1;
+  showModal(`<h2>${one?`Удалить «${esc(items[0].name)}»?`:`Удалить ${plural(items.length,['работу','работы','работ'])}?`}</h2><p>${one?'Работа исчезнет':'Работы исчезнут'} из Галереи насовсем, вернуть не получится. Если ${one?'она нужна':'они нужны'}, сначала сохрани файл или сделай копию всех работ.</p><div class="actions"><button class="btn" id="dNo">Не удалять</button><button class="btn primary" id="dYes">Удалить</button></div>`);
+  $('#dNo').onclick=closeModal;
+  $('#dYes').onclick=async()=>{closeModal();GAL.pick=null;await deleteWorks(items.map(i=>i.id));toast(one?'Работа удалена':`Удалено: ${plural(items.length,['работа','работы','работ'])}`)};
 }
+async function deleteWorks(ids){
+  const wasCur=!!cur&&ids.includes(cur.id);
+  for(const id of ids){lib.items=lib.items.filter(i=>i.id!==id);await kvDel(projKey(id));await kvDel(thumbKey(id));await tlClear(id);GAL.th.delete(id)}
+  if(wasCur){cur=null;lib.cur=null;clearTimeout(saveTimer);dirty=false;updateTitle()}
+  await saveLib();
+  if(GAL.pick)for(const id of ids)GAL.pick.delete(id);
+  if(wasCur){const next=[...lib.items].sort((a,b)=>b.t-a.t)[0];if(next)await openWork(next.id,GAL.open);else if(!GAL.open)galleryDialog()}
+  if(GAL.open)galRender()}
 const plural=(n,f)=>{const a=n%100,b=n%10;return n+' '+(a>10&&a<20?f[2]:b===1?f[0]:b>=2&&b<=4?f[1]:f[2])};
 async function backupDialog(){
   await flushSave();const n=lib.items.length;
@@ -2935,7 +3083,7 @@ async function backupDialog(){
     try{
       const works=[];
       for(const it of [...lib.items].sort((a,b)=>a.t-b.t)){const raw=await kvGet(projKey(it.id));if(!raw)continue;
-        try{const o=JSON.parse(raw);o.name=it.name;o.t=it.t;if(withTl){const tl=await tlExport(it.id);if(tl)o.tl=tl}works.push(o)}catch{}}
+        try{const o=jsonForm(raw);o.name=it.name;o.t=it.t;if(withTl){const tl=await tlExport(it.id);if(tl)o.tl=tl}works.push(o)}catch{}}
       if(!works.length){toast('Пока нечего сохранять');btn.disabled=false;btn.textContent='Сделать копию';return}
       const b={app:'pixelnya-backup',v:2,saved:Date.now(),works};
       if(withSet){try{const u=await kvGet('pixelnya:ui');if(u)b.ui=JSON.parse(u)}catch{}try{const r=await kvGet('pixelnya:refs');if(r)b.refs=JSON.parse(r)}catch{}}
@@ -2950,7 +3098,7 @@ async function backupDialog(){
 function projSig(o){const s=JSON.stringify([o.w,o.h,o.layers,o.frames,o.tags,o.cels,o.spills||null,o.palette||null,o.mo||null]);let h1=0x811c9dc5,h2=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=(Math.imul(h2,31)+c)|0}return s.length+':'+(h1>>>0)+':'+(h2>>>0)}
 async function restoreBackup(o){
   const fresh=!lib.items.length,sigs=new Map();
-  for(const it of lib.items){try{const raw=await kvGet(projKey(it.id));if(raw){const q=JSON.parse(raw);const k=projSig(q);sigs.set(k,true)}}catch{}}
+  for(const it of lib.items){try{const raw=await kvGet(projKey(it.id));if(raw){const q=jsonForm(raw);const k=projSig(q);sigs.set(k,true)}}catch{}}
   let added=0,same=0,bad=0;
   for(const w of o.works){try{
     if(sigs.has(projSig(w))){same++;continue}
@@ -2983,7 +3131,9 @@ async function tlIndex(id){let ix=tlIdx.get(id);if(ix)return ix;try{ix=JSON.pars
 function tlNote(){if(!st.tlOn||!cur||!booted)return;clearTimeout(tlTimer);tlTimer=setTimeout(tlCapture,800)}
 async function tlCapture(){
   tlTimer=null;if(!cur||!st.tlOn)return;if(tlBusy||st.playing||stroke){tlNote();return}tlBusy=true;
-  try{const id=cur.id,w=doc.w,h=doc.h;composite(st.frame,pctx);const raw=new Uint8Array(pctx.getImageData(0,0,w,h).data.buffer);
+  try{const id=cur.id;composite(st.frame,pctx);let w=doc.w,h=doc.h,src=pctx;
+    if(w*h>409600){const k=Math.sqrt(409600/(w*h));w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));const c=document.createElement('canvas');c.width=w;c.height=h;src=c.getContext('2d',{willReadFrequently:true});src.imageSmoothingEnabled=true;src.imageSmoothingQuality='high';src.drawImage(pcomp,0,0,w,h)}
+    const raw=new Uint8Array(src.getImageData(0,0,w,h).data.buffer);
     const hs=(fnv32(raw)^Math.imul(w,65537)^h)>>>0,ix=await tlIndex(id);if(ix.last===hs)return;
     const z=await deflateZ(raw),n=ix.next;
     if(!await kvSet(tfKey(id,n),{w,h,t:Date.now(),z:!!z,d:z||raw}))return;
@@ -3073,28 +3223,73 @@ function dailyHtml(){if(!st.daily.on)return'';const{streak,total}=streakInfo();
 function wireDaily(){const go=$('#dyGo');if(!go)return;
   go.onclick=()=>sizeDialog('new',false,'Тема дня: '+themeToday());
   $('#dyNext').onclick=()=>{const D=dayNo();st.daily={on:true,day:D,shift:(st.daily.day===D?(st.daily.shift|0):0)+1};saveUI();$('#dyTheme').textContent=themeToday()};
-  $('#dyHide').onclick=()=>{st.daily.on=false;saveUI();const e=$('#sheet .daily');if(e)e.remove();toast('Тема дня спрятана. Вернуть: меню «Вид»')}}
+  $('#dyHide').onclick=()=>{st.daily.on=false;saveUI();const e=document.querySelector('#gallery .daily,#sheet .daily');if(e)e.remove();toast('Тема дня спрятана. Вернуть: меню «Вид»')}}
 function workMenu(id){
-  const item=lib.items.find(i=>i.id===id);if(!item)return;
-  showModal(`<h2>${esc(item.name)}</h2><div class="menu"><button class="btn" data-w="open">Открыть</button><button class="btn" data-w="ren">Переименовать…</button><button class="btn" data-w="dup">Сделать копию</button><button class="btn" data-w="tl">Таймлапс…</button><button class="btn" data-w="del">Удалить…</button></div><div class="actions"><button class="btn" data-w="back">Назад в Галерею</button></div>`);
+  const item=lib.items.find(i=>i.id===id);if(!item)return;const on=cur&&cur.id===id;
+  showModal(`<h2>${esc(item.name)}</h2><p class="hint">${item.w}×${item.h} · ${plural(item.fr||1,['кадр','кадра','кадров'])} · ${plural(item.ly||1,['слой','слоя','слоёв'])}</p><div class="menu"><button class="btn" data-w="open">${on?'Вернуться к рисунку':'Открыть'}</button><button class="btn" data-w="ren">Переименовать…</button><button class="btn" data-w="dup">Сделать копию</button><button class="btn" data-w="tl">Таймлапс…</button><button class="btn" data-w="del">Удалить…</button></div><div class="actions"><button class="btn" data-w="back">Назад в Галерею</button></div>`);
   $('#sheet').querySelectorAll('[data-w]').forEach(b=>b.onclick=async()=>{const a=b.dataset.w;
     if(a==='open'){closeModal();await openWork(id)}else if(a==='ren')renameWork(id,galleryDialog);else if(a==='dup'){await dupWork(id);galleryDialog()}else if(a==='tl')tlDialog(id);else if(a==='del')confirmDelete(id);else galleryDialog()});
 }
-async function galleryDialog(){
-  await flushSave();
-  const items=[...lib.items].sort((a,b)=>b.t-a.t),thumbs=await Promise.all(items.map(i=>kvGet(thumbKey(i.id))));
-  const date=t=>t?new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'';
-  showModal(`<h2>Галерея</h2>${dailyHtml()}<div class="gal"><button class="gcard gnew" data-gnew aria-label="Новая работа"><span>＋</span><b>Новая работа</b></button>${
-    items.map((i,k)=>`<div class="gcard${cur&&cur.id===i.id?' on':''}"><button class="gopen" data-gopen="${esc(i.id)}"><span class="gth">${typeof thumbs[k]==='string'&&thumbs[k].startsWith('data:image/')?`<img alt="" src="${thumbs[k]}">`:''}</span><b>${esc(i.name)}</b><small>${i.w}×${i.h} · кадров: ${i.fr||1} · ${date(i.t)}</small></button><button class="btn small icon gmore" data-gmore="${esc(i.id)}" aria-label="Действия с работой">⋯</button></div>`).join('')}
-  </div><p class="fine">${lib.lastBackup?'Копия всех работ: '+new Date(lib.lastBackup).toLocaleDateString('ru-RU',{day:'numeric',month:'long'}):'Копию всех работ ещё не делали. Лучше сделать: кнопка ниже.'} · Пиксельня ${VERSION}</p>
-  <div class="actions"><button class="btn" id="gBackup">Копия всех работ…</button><button class="btn" id="gFile">Открыть файл…</button><button class="btn primary" data-close>Закрыть</button></div>`,null,'wide');
-  const sh=$('#sheet');
-  sh.querySelector('[data-gnew]').onclick=()=>sizeDialog('new');
-  sh.querySelectorAll('[data-gopen]').forEach(b=>b.onclick=async()=>{closeModal();await openWork(b.dataset.gopen)});
-  sh.querySelectorAll('[data-gmore]').forEach(b=>b.onclick=()=>workMenu(b.dataset.gmore));
-  $('#gFile').onclick=()=>{closeModal();openFile()};
-  $('#gBackup').onclick=backupDialog;wireDaily();
-}
+/* ---------- Галерея: отдельный экран со всеми работами ----------
+   Крупные превью на шахматке, поиск, порядок, крупно/мелко, выбор нескольких. Тап — открыть, «⋯» или долгое нажатие — действия */
+const GAL={open:false,q:'',pick:null,th:new Map(),up:false},galEl=$('#gallery');
+if(!st.gal)st.gal={sort:'t',size:'l'};
+function galItems(){const q=GAL.q.trim().toLowerCase(),a=lib.items.filter(i=>!q||i.name.toLowerCase().includes(q)),s=st.gal.sort;
+  if(s==='name')a.sort((x,y)=>x.name.localeCompare(y.name,'ru',{numeric:true}));else if(s==='size')a.sort((x,y)=>y.w*y.h-x.w*x.h||y.t-x.t);else a.sort((x,y)=>y.t-x.t);return a}
+function galDate(t){if(!t)return'';const d=new Date(t),n=new Date(),y=new Date(n);y.setDate(n.getDate()-1);
+  if(d.toDateString()===n.toDateString())return'сегодня, '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  if(d.toDateString()===y.toDateString())return'вчера';
+  return d.toLocaleDateString('ru-RU',d.getFullYear()===n.getFullYear()?{day:'numeric',month:'short'}:{day:'numeric',month:'short',year:'numeric'})}
+async function galleryDialog(){closeModal();if(st.playing)stopPlay();await flushSave();if(!GAL.open){GAL.open=true;GAL.pick=null;galEl.hidden=false;$('#gBody').scrollTop=0}await galRender();galUpgrade()}
+function closeGallery(){if(!GAL.open)return;GAL.open=false;GAL.pick=null;galEl.hidden=true;requestRender()}
+const galThumb=i=>{const th=GAL.th.get(i.id);return th?`<img alt="" class="${Math.max(i.w,i.h)<=THUMB?'px':''}" src="${th}">`:'<i>нет превью</i>'};
+async function galRender(){
+  if(!GAL.open)return;
+  const all=lib.items,items=galItems(),pick=GAL.pick;
+  await Promise.all(all.filter(i=>!GAL.th.has(i.id)).map(async i=>{let t=null;try{t=await kvGet(thumbKey(i.id))}catch{}GAL.th.set(i.id,typeof t==='string'&&t.startsWith('data:image/')?t:'')}));
+  $('#gCount').textContent=all.length?plural(all.length,['работа','работы','работ']):'пока пусто';
+  $('#gBack').hidden=!cur;$('#gSort').value=st.gal.sort;if($('#gSearch').value!==GAL.q)$('#gSearch').value=GAL.q;
+  galEl.querySelectorAll('[data-gsz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gsz===st.gal.size));
+  $('#gSel').setAttribute('aria-pressed',!!pick);$('#gSel').textContent=pick?'Отменить выбор':'Выбрать';$('#gSel').disabled=!all.length;
+  $('#gDaily').innerHTML=pick?'':dailyHtml();wireDaily();
+  const g=$('#gGrid');g.className='gal'+(st.gal.size==='s'?' small':'')+(pick?' picking':'');
+  g.innerHTML=(GAL.q||pick?'':`<button class="gcard gnew" data-gnew aria-label="Новая работа"><span>＋</span><b>Новая работа</b><small>выбрать размер холста</small></button>`)+items.map(i=>{const on=cur&&cur.id===i.id;
+    return`<div class="gcard${on?' on':''}${pick&&pick.has(i.id)?' picked':''}" data-id="${esc(i.id)}"><button class="gopen" data-gopen="${esc(i.id)}" aria-label="Открыть «${esc(i.name)}»"><span class="gth">${galThumb(i)}</span></button>`+
+      `<div class="ginfo"><b>${esc(i.name)}</b><small>${i.w}×${i.h} · ${plural(i.fr||1,['кадр','кадра','кадров'])}<span class="gd"> · ${galDate(i.t)}</span></small></div>`+
+      `<button class="btn small icon gmore" data-gmore="${esc(i.id)}" aria-label="Действия с работой">⋯</button>${on?'<span class="gbadge">Открыта</span>':''}<span class="gcheck" aria-hidden="true"></span></div>`}).join('');
+  const em=$('#gEmpty');em.hidden=!(GAL.q&&!items.length);if(!em.hidden)em.textContent=`Ничего не нашлось по «${GAL.q}»`;
+  const nw=g.querySelector('[data-gnew]');if(nw)nw.onclick=()=>sizeDialog('new');
+  g.querySelectorAll('.gcard[data-id]').forEach(c=>{const id=c.dataset.id,op=c.querySelector('.gopen');let lp=null,fired=false;
+    op.addEventListener('pointerdown',()=>{fired=false;clearTimeout(lp);lp=setTimeout(()=>{fired=true;if(!GAL.pick)workMenu(id);else togglePick(id)},560)});
+    for(const ev of['pointerup','pointercancel','pointerleave'])op.addEventListener(ev,()=>clearTimeout(lp));
+    op.addEventListener('contextmenu',e=>{e.preventDefault();clearTimeout(lp);if(!GAL.pick)workMenu(id)});
+    op.onclick=async()=>{if(fired){fired=false;return}if(GAL.pick){togglePick(id);return}await openWork(id)};
+    c.querySelector('[data-gmore]').onclick=()=>workMenu(id)});
+  $('#gInfo').textContent=(lib.lastBackup?'Копия всех работ: '+new Date(lib.lastBackup).toLocaleDateString('ru-RU',{day:'numeric',month:'long'}):'Копию всех работ ещё не делали. Лучше сделать: кнопка справа.')+' · Пиксельня '+VERSION;
+  $('#gFoot').hidden=!!pick;$('#gPick').hidden=!pick;galPickUI()}
+function galPickUI(){const p=GAL.pick;if(!p)return;$('#gPickN').textContent=p.size?'Выбрано: '+plural(p.size,['работа','работы','работ']):'Отметь работы';$('#gPickDel').disabled=$('#gPickDup').disabled=!p.size}
+function togglePick(id){const p=GAL.pick;if(!p)return;if(p.has(id))p.delete(id);else p.add(id);const c=galEl.querySelector(`.gcard[data-id="${CSS.escape(id)}"]`);if(c)c.classList.toggle('picked',p.has(id));galPickUI()}
+/* старые превью были мелкими: тихо пересобираем их, пока Галерея открыта */
+async function galUpgrade(){if(GAL.up)return;GAL.up=true;let n=0;
+  try{for(const it of[...lib.items]){if(!GAL.open)break;if(it.tv===2||!lib.items.includes(it))continue;let url=null;
+      if(cur&&cur.id===it.id)url=makeThumb();
+      else{let d=null;try{d=decodeProject(storedObj(await kvGet(projKey(it.id))))}catch{}if(!d){it.tv=2;continue}url=thumbFromData(d)}
+      if(!url||!lib.items.includes(it))continue;await kvSet(thumbKey(it.id),url);it.tv=2;n++;GAL.th.set(it.id,url);
+      const e=galEl.querySelector(`.gcard[data-id="${CSS.escape(it.id)}"] .gth`);if(e)e.innerHTML=galThumb(it);
+      await new Promise(r=>setTimeout(r,40))}
+    if(n)saveLib()}finally{GAL.up=false}}
+$('#gBack').onclick=()=>{if(cur)closeGallery()};
+$('#gSearch').oninput=e=>{GAL.q=e.target.value;galRender()};
+$('#gSort').onchange=e=>{st.gal.sort=e.target.value;saveUI();galRender()};
+galEl.querySelectorAll('[data-gsz]').forEach(b=>b.onclick=()=>{st.gal.size=b.dataset.gsz;saveUI();galRender()});
+$('#gSel').onclick=()=>{GAL.pick=GAL.pick?null:new Set();galRender()};
+$('#gNew').onclick=()=>sizeDialog('new');
+$('#gBackup').onclick=backupDialog;
+$('#gFile').onclick=()=>openFile();
+$('#gPickDone').onclick=()=>{GAL.pick=null;galRender()};
+$('#gPickDup').onclick=async()=>{const ids=[...GAL.pick];for(const id of ids)await dupWork(id,true);GAL.pick=null;toast(`Готово: ${plural(ids.length,['копия','копии','копий'])}`);galRender()};
+$('#gPickDel').onclick=()=>confirmDeleteMany([...GAL.pick]);
+galEl.addEventListener('pointerdown',e=>e.stopPropagation());
 $('#galBtn').onclick=galleryDialog;
 $('#nameBtn').onclick=()=>{if(cur)renameWork(cur.id)};
 /* когда приложение уходит в фон, сохраняем сразу; выделение «в руке» тоже считается несохранённым изменением */
@@ -3213,16 +3408,16 @@ function initWins(saved){
     if(c&&l&&!c.hid&&!l.hid&&!c.col&&c.side===l.side&&l.y>=c.y){const cb=c.y+ce.offsetHeight;if(l.y<cb+4){l.y=cb+8;placeWin('winLayers')}}}
 }
 const prev={scale:2,play:false,timer:null,idx:0,list:[],el:null,cv:$('#prevCv')};
-function prevScale(){return Math.max(1,Math.min(prev.scale,Math.floor(240/Math.max(doc.w,doc.h))||1))}
+function prevScale(){const m=Math.max(doc.w,doc.h);if(m>240)return 240/m;return Math.max(1,Math.min(prev.scale,Math.floor(240/m)||1))}
 function syncPrev(){const s=WS.winPrev;prev.el=s&&!s.hid&&!s.col?winEl('winPrev'):null;if(!prev.el&&prev.play)stopPrevPlay();if(prev.el)drawPrevNow()}
 function togglePreview(on){const s=WS.winPrev;s.hid=on==null?!s.hid:!on;if(!s.hid)s.col=false;placeWin('winPrev');saveUI()}
 {const bar=winEl('winPrev').querySelector('.win-bar');
   bar.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
     if(b.dataset.a==='sc'){prev.scale=prev.scale>=4?1:prev.scale*2;b.textContent='×'+prev.scale;drawPrevNow();saveUI()}
     else if(b.dataset.a==='play'){if(WS.winPrev.col){WS.winPrev.col=false;placeWin('winPrev')}prev.play?stopPrevPlay():startPrevPlay()}});}
-function drawPrevFrom(src){const c=prev.cv;if(!c)return;const s=prevScale(),w=doc.w*s,h=doc.h*s;
+function drawPrevFrom(src){const c=prev.cv;if(!c)return;const s=prevScale(),w=Math.max(1,Math.round(doc.w*s)),h=Math.max(1,Math.round(doc.h*s));
   if(c.width!==w||c.height!==h){c.width=w;c.height=h;c.style.width=w+'px';c.style.height=h+'px'}
-  const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,w,h);x.drawImage(src,0,0,w,h)}
+  const x=c.getContext('2d');x.imageSmoothingEnabled=s<1;x.clearRect(0,0,w,h);x.drawImage(src,0,0,w,h)}
 function drawPrevNow(f,k){composite(f??st.frame,pctx,k||0);drawPrevFrom(pcomp)}
 function startPrevPlay(){prev.list=playSeq(doc.tags[st.activeTag]);if(prev.list.length<2){toast('Добавь хотя бы два кадра или задай слоям движение');return}prev.play=true;prev.idx=0;setPrevBtn();const step=()=>{if(!prev.play)return;const[f,k]=prev.list[prev.idx%prev.list.length];drawPrevNow(f,k);prev.timer=setTimeout(()=>{prev.idx++;if(prev.idx%prev.list.length===0)prev.list=playSeq(doc.tags[st.activeTag]);step()},doc.frames[f]?.dur||100)};step()}
 function stopPrevPlay(){clearTimeout(prev.timer);prev.play=false;setPrevBtn();if(prev.el)drawPrevNow()}
@@ -3230,14 +3425,14 @@ function setPrevBtn(){const b=winEl('winPrev').querySelector('[data-a="play"]');
 setPrevBtn();
 new ResizeObserver(()=>{refs.forEach(placeRef);for(const[id]of WINS)if(WS[id])placeWin(id)}).observe(stage);
 
-function readUI(ui){st.grid=ui.grid!==false;st.gridN=ui.gridN|0;st.gridZ=[12,16,20,24,32].includes(ui.gridZ)?ui.gridZ:20;st.bg=BGS.some(b=>b[0]===ui.bg)?ui.bg:'chk';st.tile=!!ui.tile;st.shape=ui.shape==='round'?'round':'sq';st.smart=ui.smart!==false;if(ui.ramp&&[3,5,7,9].includes(ui.ramp.n))st.ramp={n:ui.ramp.n,shift:clamp(+ui.ramp.shift||0,0,1)};st.touch=['auto','draw','pan'].includes(ui.touch)?ui.touch:'auto';penSeen=!!ui.penSeen;if(ui.ex&&typeof ui.ex==='object'){const e=ui.ex;if(EX_FMTS.includes(e.fmt))st.ex.fmt=e.fmt;if(EX_SCALES.includes(e.scale))st.ex.scale=e.scale;if(['row','grid','tags'].includes(e.layout))st.ex.layout=e.layout}prev.scale=[1,2,4].includes(ui.prevScale)?ui.prevScale:2;winEl('winPrev').querySelector('[data-a="sc"]').textContent='×'+prev.scale;st.tlOn=ui.tlOn!==false;st.ghost=ui.ghost!==false;if(ui.ins&&typeof ui.ins==='object'){const q=ui.ins;st.ins={dest:q.dest==='cur'?'cur':'new',cols:['keep','pal','auto'].includes(q.cols)?q.cols:'keep',n:[4,8,16,32,64].includes(q.n)?q.n:16,hard:q.hard!==false,trace:!!q.trace}}if(ui.daily&&typeof ui.daily==='object')st.daily={on:ui.daily.on!==false,day:ui.daily.day|0,shift:ui.daily.shift|0}}
+function readUI(ui){st.grid=ui.grid!==false;st.gridN=ui.gridN|0;st.gridZ=[12,16,20,24,32].includes(ui.gridZ)?ui.gridZ:20;st.bg=BGS.some(b=>b[0]===ui.bg)?ui.bg:'chk';st.tile=!!ui.tile;st.shape=ui.shape==='round'?'round':'sq';st.smart=ui.smart!==false;if(ui.ramp&&[3,5,7,9].includes(ui.ramp.n))st.ramp={n:ui.ramp.n,shift:clamp(+ui.ramp.shift||0,0,1)};st.touch=['auto','draw','pan'].includes(ui.touch)?ui.touch:'auto';penSeen=!!ui.penSeen;if(ui.ex&&typeof ui.ex==='object'){const e=ui.ex;if(EX_FMTS.includes(e.fmt))st.ex.fmt=e.fmt;if(EX_SCALES.includes(e.scale))st.ex.scale=e.scale;if(['row','grid','tags'].includes(e.layout))st.ex.layout=e.layout}prev.scale=[1,2,4].includes(ui.prevScale)?ui.prevScale:2;winEl('winPrev').querySelector('[data-a="sc"]').textContent='×'+prev.scale;st.tlOn=ui.tlOn!==false;st.ghost=ui.ghost!==false;if(ui.ins&&typeof ui.ins==='object'){const q=ui.ins;st.ins={dest:q.dest==='cur'?'cur':'new',cols:['keep','pal','auto'].includes(q.cols)?q.cols:'keep',n:[4,8,16,32,64].includes(q.n)?q.n:16,hard:q.hard!==false,trace:!!q.trace}}if(ui.daily&&typeof ui.daily==='object')st.daily={on:ui.daily.on!==false,day:ui.daily.day|0,shift:ui.daily.shift|0};if(ui.gal&&typeof ui.gal==='object')st.gal={sort:['t','name','size'].includes(ui.gal.sort)?ui.gal.sort:'t',size:ui.gal.size==='s'?'s':'l'}}
 /* ---------- start ---------- */
 sizeAux();renderPalette();renderRecent();setTool('pencil');updatePlayUI();
 (async()=>{
   let ui=null;try{ui=JSON.parse(await kvGet('pixelnya:ui')||'null');if(ui)readUI(ui)}catch{}
   await loadLib();await loadDays();
   if(!lib.firstSeen){lib.firstSeen=lib.items.length?Math.min(...lib.items.map(i=>i.t||Date.now())):Date.now();saveLib()}
-  const tryOpen=async id=>{try{const v=await kvGet(projKey(id));if(!v)return false;applyDocData(decodeProject(JSON.parse(v)));cur=lib.items.find(i=>i.id===id);lib.cur=id;st.ex.name=cur.name;return true}catch{return false}};
+  const tryOpen=async id=>{try{const v=await kvGet(projKey(id));if(!v)return false;applyDocData(decodeProject(storedObj(v)));cur=lib.items.find(i=>i.id===id);lib.cur=id;st.ex.name=cur.name;return true}catch{return false}};
   let loaded=false;
   if(lib.cur&&lib.items.some(i=>i.id===lib.cur))loaded=await tryOpen(lib.cur);
   if(!loaded)for(const it of [...lib.items].sort((a,b)=>b.t-a.t)){if(await tryOpen(it.id)){loaded=true;break}}
