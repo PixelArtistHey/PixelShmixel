@@ -380,7 +380,7 @@ body.m-mini #winTools,body.m-mini #winPal{display:flex!important}
       <label class="op">Непрозр. <input type="range" id="opacity" min="0" max="100"><span id="opVal"></span></label>
       <label class="op">Смешивание <select class="field" id="blend"></select></label>
       <p class="hint">Замок — рисовать только по нарисованному. Тап по выбранному слою — переименовать.</p>
-      <p class="hint" id="spHint" hidden>Значок со стрелкой: часть слоя лежит за краем холста. Она не пропала. Сдвинь слой назад, и она вернётся.</p>
+      <p class="hint" id="spHint" hidden>Значок со стрелкой: часть слоя лежит за краем холста. Она не пропала. Сдвинь слой назад, и она вернётся. Не нужна — <button class="btn small" id="spTrim">Убрать всё за краем</button></p>
     </div>
   </section>
 </main>
@@ -1276,6 +1276,10 @@ const flipVf=(x,y,w,h)=>[x,h-1-y];flipVf.kind='v';
 const ACT={
   selall(){commitFloat();st.sel=new Uint8Array(doc.w*doc.h).fill(1);selChanged()},
   deselect(){commitFloat();st.sel=null;selChanged()},
+  /* оставить только то, что на холсте: всё, что лежит за краем (во всех слоях и кадрах), убрать. «Отменить» вернёт */
+  trim(){commitFloat();let n=0;for(const r of doc.cels)for(const c of r)if(c.sp)n++;
+    if(!n){toast('За краем холста ничего нет: всё и так на холсте');return}
+    docOp(()=>{for(const r of doc.cels)for(const c of r)c.sp=null});toast('Готово: осталось только то, что на холсте. Вернуть — «Отменить»')},
   invert(){commitFloat();const m=new Uint8Array(doc.w*doc.h);for(let i=0;i<m.length;i++)m[i]=st.sel&&st.sel[i]?0:1;st.sel=m.some(v=>v)?m:null;selChanged()},
   copy(){const F=st.float;
     if(F)clip={w:F.w,h:F.h,data:F.data.slice(),mask:F.mask.slice(),x:F.x,y:F.y,ext:outOfCanvas(F.x,F.y,F.w,F.h)};
@@ -2194,6 +2198,7 @@ function rmbgApply(T,keep,w,h){
   else{syncSelBar();toast('Фон убран. Картинка ещё в руке: «Вернуть фон» сверху, если передумаешь, потом «Готово»')}}
 function rmbgRestore(){const F=st.float;if(!F||!F.srcPrev)return;const wh=F.whole;F.src=F.srcPrev;F.srcPrev=null;F.srcDirty=true;scaleFloatTo(F.w,F.h,false,{x:F.x,y:F.y});F.whole=wh;syncSelBar();toast('Фон вернулся')}
 
+$('#spTrim').onclick=()=>ACT.trim();
 /* ---------- edit & view menus ---------- */
 $('#editBtn').onclick=()=>{
   const has=!!(st.sel||st.float);
@@ -2205,7 +2210,7 @@ $('#editBtn').onclick=()=>{
   <h3>Отразить и повернуть (выделенное или весь слой)</h3>${b('flipH','Отразить по горизонтали')}${b('flipV','Отразить по вертикали')}${b('rot','Повернуть на 90°')}
   <h3>Цвет</h3>${b('replace','Заменить цвет…')}${b('outline','Обводка контуром…')}${b('adjust','Коррекция цвета…')}
   <h3>Анимация</h3>${b('motion','Движение слоёв…')}
-  <h3>Слой целиком</h3>${b('xform','Масштаб и положение слоя')}</div>
+  <h3>Слой целиком</h3>${b('xform','Масштаб и положение слоя')}${b('trim','Обрезать по холсту: убрать всё, что за краем')}</div>
   <div class="actions"><button class="btn" data-close>Закрыть</button></div>`);
   $('#sheet').querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>{const a=x.dataset.e;closeModal();
     if(a==='replace')replaceDialog();else if(a==='outline')outlineDialog();else if(a==='adjust')adjustDialog();else if(a==='motion')motionDialog();else if(a==='image')insertDialog();else if(a==='rmbg')rmbgDialog();else ACT[a]()});
@@ -2784,7 +2789,7 @@ function showHelp(){showModal(`<h2>Жесты и клавиши</h2><dl class="k
   <dt>Выделение</dt><dd>Потяни внутри выделения, чтобы сдвинуть его. Тап по выделению снимает его. Над холстом появляются кнопки «Снять выделение» и «Готово» (оно впечатывает сдвинутое)</dd>
   <dt>Лассо</dt><dd>Обведи объект с запасом: с включённым «Точно по объекту» выделится только он, без фона вокруг. Граница ищется там, где цвет объекта сменяется цветом фона, даже если фон пёстрый</dd>
   <dt>Убрать фон</dt><dd>Кнопка «Убрать фон» над холстом (когда что-то выделено или «в руке») или Правка → «Убрать фон». Работает с тем, что в руке, с выделенным местом или со всем слоем. В окне видно розовым, что уберётся; тап по картинке поправляет: по фону — убрать, по нужному — оставить. Ползунок решает, убирать смелее или осторожнее</dd>
-  <dt>Край холста</dt><dd>Слой можно двигать за край холста. Что вышло за край, не пропадает: видно бледным силуэтом, и оно вернётся, если сдвинуть слой назад. Спрятать силуэт: кнопка с рамкой внизу справа или меню «Вид»</dd>
+  <dt>Край холста</dt><dd>Слой можно двигать за край холста. Что вышло за край, не пропадает: видно бледным силуэтом, и оно вернётся, если сдвинуть слой назад. Спрятать силуэт: кнопка с рамкой внизу справа или меню «Вид». Убрать всё, что за краем, насовсем: Правка → «Обрезать по холсту»</dd>
   <dt>Галерея</dt><dd>Кнопка «Галерея» вверху открывает все работы на весь экран. Тап по карточке открывает работу, «⋯» или долгое нажатие — переименовать, копия, таймлапс, удалить. «Выбрать» — отметить несколько и переложить в папку, удалить или скопировать разом. Папки: «Новая папка» вверху, внутрь — тапом, назад — «Назад» или Esc. Новая работа, созданная внутри папки, сразу в ней. Поиск по названию и порядок — вверху. Вернуться к рисунку: «← К рисунку» или Esc</dd>
   <dt>Большой холст</dt><dd>Холст может быть до 4096 по стороне и до 2048×2048 по площади: 1920×1080, 2560×1440 и т.п. Такой холст можно отдалить сильнее 25%, при отдалении он показывается сглаженно. Каждый слой и кадр большого холста занимает много памяти iPad, поэтому лучше обходиться десятком слоёв и несколькими кадрами</dd>
   <dt>Угол холста</dt><dd>Две кнопки слева внизу: «Только рисунок» прячет всё, «Только главное» оставляет инструменты и палитру. Нажми ещё раз — вернётся всё</dd>
@@ -2987,7 +2992,7 @@ function exportDialog(preset){
 $('#exportBtn').onclick=()=>exportDialog();
 
 /* ---------- storage: IndexedDB, falls back to Claude storage ---------- */
-const VERSION='3.9';
+const VERSION='3.9.1';
 const IDB=(()=>{let p=null;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('pixelnya',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
   const run=async(mode,fn)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('kv',mode),q=fn(t.objectStore('kv'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})};
   return{get:k=>run('readonly',s=>s.get(k)),set:(k,v)=>run('readwrite',s=>s.put(v,k)),del:k=>run('readwrite',s=>s.delete(k))}})();
